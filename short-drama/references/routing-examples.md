@@ -5,7 +5,9 @@
 | “根据这个点子写第一集” | write, or develop if creator asks for alternatives | do not force series planning |
 | “这份完整剧本有 54 集，帮我生成/补 episode map” | develop multi-episode intake | Agent inspects this file's boundaries; index once, slice one episode at a time, land small resumable batches; never inline or reread the whole season |
 | “把这份旧剧本的人物场景道具拆出来” | assets via minimal write-owned intake | preserve original bytes; preview normalization |
-| “先写所有角色定妆图提示词” | image-prompts | require accepted asset identities/Looks, not storyboard |
+| “先写所有角色定妆图提示词” | image-prompts | require accepted asset identities/Looks; if missing, route to assets first |
+| “新增/合并/修改一个角色、服装、地点或道具状态” | assets | asset facts have one owner; do not create them in image-prompts or scene-layout |
+| “基于场景参考图做四视角/空间布局” | scene-layout | consume accepted scene facts or reference image; do not create character/location truth |
 | “这段对话拆成镜头” | storyboard | establish coverage and purpose before camera decoration |
 | “根据这些关键帧写视频提示词” | video-prompts | read shot boundary; do not rewrite it |
 | “人物上一镜拿杯子下一镜没了，检查一下” | review | cite continuity evidence; route fix to owner |

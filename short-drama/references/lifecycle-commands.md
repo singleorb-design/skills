@@ -41,6 +41,11 @@ B 又读 C 不会让 A 自动过期，只有 A 下次实际重建时才读取当
 ... accept <project> --artifact-id <id> --decision rejected --note <reason>
 ```
 
+`accept` 只能记录创作者已经做出的决定。对 `creator_authority`、制作形态、视觉方向、播放面、
+Look Development 选择或集长目标，agent 在接受前必须先展示具体字段、具体值、依据和影响范围，
+等创作者明确说“确认/采用/写入”或同等含义后再执行。仅仅要求“确定一下”“继续”“下一步”
+或“你来定”只能触发建议草案，不能自动发布为 `accepted`。
+
 接受不要求单独证据文件或 target hash。输出或直接输入已变化时命令拒绝沿用旧决定。
 
 接受后可记录复核：
@@ -65,6 +70,10 @@ B 又读 C 不会让 A 自动过期，只有 A 下次实际重建时才读取当
 ... set-authority <project> --field /creator_authority/delivery_surface --decision-ref 创作者决策/decisions.jsonl#CD-SURFACE-001
 ... set-authority <project> --field /format/target_seconds_per_episode --decision-ref 创作者决策/decisions.jsonl#CD-LENGTH-001
 ```
+
+调用 `set-authority` 前必须能指出本次创作者确认消息对应哪一组已展示字段和值；若确认消息不存在
+或只确认了其中一部分，只写回已确认字段，其余保持 `unset` 或候选状态。不要把 agent 的分析、
+默认值、市场经验或项目标题推断直接提升为创作者权威。
 
 `--field` 只接受 `/creator_authority/*` 与 `/format/target_seconds_per_episode`；
 `creator_authority/decisions_artifact` 是目录布局，由 `init` 定下。被引用的记录 `status`

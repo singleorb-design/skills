@@ -1,0 +1,140 @@
+{
+  "episode_id": "EP001",
+  "sources": {
+    "episode-map": {
+      "owner": "short-drama-develop",
+      "artifact": "项目开发/episode-map.jsonl",
+      "hash": "e7e09edafcf0a1b3f48513658dc493deb05607e831ca8880d87351014599bed2"
+    },
+    "director-brief": {
+      "owner": "short-drama-develop",
+      "artifact": "项目开发/director-brief.md",
+      "hash": "218939ed7bc6c53f9b178693a32632044fb9bd4988825f2dee5004c6efa1c720"
+    },
+    "source-chapter": {
+      "owner": "creator",
+      "artifact": "第001章_观测系评估无效.md",
+      "hash": "59117c5b7cc27e7dfc6d1240b096007017b25d73a77ec1e45adfc48507d6a57c"
+    }
+  },
+  "contract_authority": {
+    "mode": "development_projection",
+    "source_ref": {
+      "src": "episode-map",
+      "record_id": "EP001"
+    },
+    "projected_fields": [
+      "/incoming_state",
+      "/active_pressure",
+      "/objective",
+      "/opposition",
+      "/causal_escalation",
+      "/turn",
+      "/local_dramatic_result",
+      "/promised_payoff",
+      "/character_progression",
+      "/information_release",
+      "/rhythm_plan",
+      "/outgoing_pressure",
+      "/handoff_state",
+      "/setup_ids",
+      "/payoff_ids"
+    ]
+  },
+  "execution_plan": {
+    "viewpoint_and_audience_alignment": "观众先看见制度如何把人压成数字，再通过顾昀的观测视野知道他并非无用；剧中人物仍误判他。",
+    "opening_action_carrier": "检测仪连续吞吐新人等级，屏幕和分派单直接决定命运。",
+    "turn_carrier": "顾昀上台后屏幕反复显示【评估无效】，沈疏樾将其归类为观测系无输出。",
+    "payoff_carrier": "顾昀下台时看见灰雾兽颈侧接缝和运动轨迹，观众确认“评估无效”并不等于无价值。",
+    "outgoing_pressure_carrier": "顾昀带着后勤分派单离开评级大厅，必须在最低处寻找下一次证明机会。",
+    "scene_jobs": [
+      {
+        "scene_id": "EP001-SC001",
+        "agenda_collision": "检测仪用数字定义新人；顾昀还没上台，却已看见检测仪和新人身上的隐藏信息。",
+        "dramatic_result": "建立制度压迫和顾昀观测能力的第一层证据。",
+        "external_pressure": "medium：评级正在决定每个人去向。",
+        "emotional_load": "medium：顾昀压住紧张和期待。",
+        "visible_change": "陆铮A+出场，把可见战力标准推到最高。",
+        "source_contract_fields": [
+          "/incoming_state",
+          "/opposition"
+        ]
+      },
+      {
+        "scene_id": "EP001-SC002",
+        "agenda_collision": "顾昀想被系统识别；检测仪只寻找输出，读不到他的价值。",
+        "dramatic_result": "顾昀被公开判为评估无效，分派后勤。",
+        "external_pressure": "high：评级结果当场落地。",
+        "emotional_load": "high：公开误判和羞辱开始。",
+        "visible_change": "屏幕红字从无数字到【评估无效】。",
+        "source_contract_fields": [
+          "/active_pressure",
+          "/causal_escalation/0",
+          "/local_dramatic_result"
+        ]
+      },
+      {
+        "scene_id": "EP001-SC003",
+        "agenda_collision": "陆铮用公开羞辱巩固强者秩序；顾昀选择不争辩。",
+        "dramatic_result": "顾昀失去制度身份，但保留尊严和观察。",
+        "external_pressure": "medium：人群嘲笑和后勤分派已成事实。",
+        "emotional_load": "high：尊严被踩但不反击。",
+        "visible_change": "顾昀捏皱分派单，又把话咽回去。",
+        "source_contract_fields": [
+          "/character_progression",
+          "/handoff_state"
+        ]
+      },
+      {
+        "scene_id": "EP001-SC004",
+        "agenda_collision": "陆铮用蛮力赢得喝彩；顾昀看见更精准、更省命的路径却无人知道。",
+        "dramatic_result": "观众获得本集承诺兑现：测不出的，不代表不存在。",
+        "external_pressure": "medium：实测兽出笼但主要用于对比。",
+        "emotional_load": "high：顾昀看见正确答案却无权说出。",
+        "visible_change": "观测视野揭示颈侧接缝和扑击轨迹；顾昀走向后勤。",
+        "source_contract_fields": [
+          "/causal_escalation/1",
+          "/turn",
+          "/promised_payoff",
+          "/outgoing_pressure"
+        ]
+      }
+    ],
+    "production_requirements": [
+      "[画面文字] 检测仪屏幕必须读清【评估无效】",
+      "[画面文字] 分派单必须读清后勤评级组",
+      "[SFX] 检测仪读数声与灰雾兽出笼声承担转场压力",
+      "[连续性] 顾昀离场时持有被捏皱又抚平的分派单"
+    ],
+    "causal_escalation_realization": [
+      {
+        "source_step_pointer": "/causal_escalation/0",
+        "visible_choice_carrier": "顾昀把手按上检测仪后不争辩，只观察回路和人群反应。",
+        "visible_countermove_carrier": "沈疏樾宣布观测系无直接输出、暂无战力价值。",
+        "visible_state_change_carrier": "分派单被盖上后勤评级组去向，陆铮当众羞辱。"
+      },
+      {
+        "source_step_pointer": "/causal_escalation/1",
+        "visible_choice_carrier": "顾昀下台前回头看灰雾兽，进入观测视野。",
+        "visible_countermove_carrier": "陆铮攻击厚甲，赢得全场喝彩。",
+        "visible_state_change_carrier": "观众看到顾昀知道真正弱点，但剧中无人承认。"
+      }
+    ]
+  },
+  "source_refs": [
+    {
+      "src": "episode-map",
+      "record_id": "EP001"
+    },
+    {
+      "src": "director-brief"
+    },
+    {
+      "src": "source-chapter"
+    }
+  ],
+  "open_questions": [
+    "后续若严格按 100 秒制作，EP001 可能需要在分镜阶段压缩旁白和人群反应。"
+  ],
+  "creator_status": "draft"
+}

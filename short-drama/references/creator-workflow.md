@@ -7,6 +7,19 @@ profile choices. A skill may draft choices, but only the creator or an explicitl
 them. If nobody has decided, keep the artifact pending; do not infer acceptance from silence or from a request to
 preview the whole pipeline.
 
+When a task asks to determine production form, visual direction, delivery surface or target episode length, treat
+the first response as a recommendation unless the creator has already supplied exact values and an explicit adoption
+instruction. Before recording an accepted creator decision or calling `set-authority`, show:
+
+- the project field that will change;
+- the exact value that will be written;
+- the source evidence or reasoning used;
+- the downstream stages affected.
+
+Stop there until the creator explicitly confirms the displayed values. Broad phrases such as "continue", "next",
+"preview", "you decide" or "use the recommendation" are not enough unless they immediately follow a concrete
+value summary and unambiguously mean "adopt these values".
+
 Use project-relative paths and stable record IDs when one artifact points to another. Human-facing records do not
 need lifecycle hashes. Deterministic source indexes may still carry byte spans and content hashes because their job
 is exact source extraction, not workflow state.
@@ -18,29 +31,29 @@ is exact source extraction, not workflow state.
 | Develop an idea or episode map | `short-drama-develop` | brief or conversation |
 | Analyze a long source | `short-drama-novel-analyze` | preserved source file |
 | Write or revise an episode | `short-drama-write` | idea, episode card, outline or script |
-| Extract assets | `short-drama-assets` | current script |
-| Create image prompt specs | `short-drama-image-prompts` | current asset facts |
-| Design shots/keyframes | `short-drama-storyboard` | current script and asset facts |
-| Create video prompt specs | `short-drama-video-prompts` | current shots/keyframes |
-| Produce images, video or TTS | `short-drama-produce` | current bounded job plus explicit confirmation after preview |
+| Create assets and image prompt specs | `short-drama-assets` -> `short-drama-image-prompts` | current script, then accepted asset facts |
+| Design shots | `short-drama-storyboard` | current script and asset facts |
+| Create video prompt specs | `short-drama-video-prompts` | current script, assets and optional shots |
 | Review | `short-drama-review` | bounded artifact set |
 | Initialize, continue, show or deliver | `short-drama` | project path or target path |
 
 Direct entry is valid. Do not fabricate upstream files merely to make a nominal pipeline complete.
+The default workflow treats assets and image prompts as one creator-facing stage. Internally, asset facts still
+have exactly one owner: `short-drama-assets`. Characters, Looks, Locations, Views, Props and States are created
+or revised there only. `short-drama-image-prompts` consumes accepted assets to write image prompts; it does not
+create role, costume, location or prop truth.
 
 ## Branches
 
 ```text
-direction / story development (when needed)
+direction / story development (optional, only when explicitly requested)
               |
            screenplay
               |
-            assets
-          /        \
- image prompts   storyboard -> video prompts
-          \        /
-       confirmed production
-                |
+     assets + image prompts
+              |
+          video prompts
+              |
              review -> delivery
 ```
 
@@ -56,7 +69,7 @@ A request for an end-to-end preview authorizes drafting, not acceptance. Its run
 4. report the included scope, remaining scope and next useful action, then **return control to the creator**.
 
 The turn ends at step 4. A creator message such as “continue” authorizes the next bounded unit. The next owner
-stage, review and production each begin on their own explicit request; review also runs when an explicitly
+stage and review each begin on their own explicit request; review also runs when an explicitly
 requested delivery needs a verdict. Undecided work stays in `needs_confirmation`, and delivery waits until the
 creator accepts the relevant outputs.
 
@@ -77,6 +90,5 @@ it, adopt the change into the spec, or reconcile both explicitly.
 
 ## Delivery boundary
 
-Deliver only explicitly selected, current, approved text and JSON in the text package. Produced media remains in
-its project production directory and may be exported by a separate creator-approved media handoff. Exclude private
-sources, credentials, absolute paths and machine state. `verify` checks checksums; it does not judge creative quality.
+Deliver only explicitly selected, current, approved text and JSON in the text package. Exclude private sources,
+credentials, absolute paths and machine state. `verify` checks checksums; it does not judge creative quality.

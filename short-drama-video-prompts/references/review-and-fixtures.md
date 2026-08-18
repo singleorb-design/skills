@@ -19,7 +19,7 @@ required fix、owner、severity、status。禁止用 prompt 长度、动词数�
 
 | 维度 | 核心问题 | 必须引用 |
 |---|---|---|
-| Start fidelity | 第一动作是否从 keyframe/shot start 真正可接上？ | start 字段与 prompt 起始句 |
+| Start fidelity | 第一动作是否从已接受 shot start 真正可接上？ | start 字段与 prompt 起始句 |
 | Ordered action | actor、方向、接触、先后和结果是否清楚？ | action stages |
 | Performance | 触发、处理、选择、landing 是否可见且符合 agenda？ | source beat/shot purpose + motion |
 | Action budget | duration 内能否保留故事动作、对白与 reaction？ | duration、距离、台词、动作、camera |
@@ -39,7 +39,7 @@ required fix、owner、severity、status。禁止用 prompt 长度、动词数�
 
 | code | classification | enforcer | 默认 severity | owner | 含义 |
 |---|---|---|---|---|---|
-| VID_SOURCE_REF_UNRESOLVED | structural_invariant | validator | error | video-prompts | shot/keyframe/dialogue/audio ref 未解析：`src` 在本文件 `sources` 里没有对应条目、引用没有给出任何上游绑定，或解析出的记录/字段在目标快照里不存在 |
+| VID_SOURCE_REF_UNRESOLVED | structural_invariant | validator | error | video-prompts | shot/dialogue/audio/asset ref 未解析：`src` 在本文件 `sources` 里没有对应条目、引用没有给出任何上游绑定，或解析出的记录/字段在目标快照里不存在 |
 | VID_EXPLICIT_TIMING_OVERFLOW | structural_invariant | validator | error | video-prompts | 显式时间终点/非重叠总量超 duration |
 | VID_EXPLICIT_TIMING_SHORTFALL | structural_invariant | validator | error | video-prompts | 裁剪到镜头长度内的分段并集短于 duration；开头留空、中间留空与结尾留空都算，余量会被无来源动作填满 |
 | VID_TIMING_MODE_INCONSISTENT | structural_invariant | validator | error | video-prompts | `timing_plan.mode` 写 `relative` 却有分段标 `explicit`，两种计时同时声明 |
@@ -84,7 +84,7 @@ required fix、owner、severity、status。禁止用 prompt 长度、动词数�
 
 ### 合格 generic prompt
 
-> 从参考帧的坐姿开始：她的左手仍按在翻开的登记簿上，右手握笔，目光落在页上，右后方是安全门。门外先传来一次短促的试锁声；她的笔尖立刻停住，目光先移向安全门，但身体没有起身。画外男声问“里面有人吗？”，她屏住一拍，没有回答，左手才把登记簿平稳滑入旁边工具盒下方，动作克制，避免纸页发声；右手始终握笔，最后停在桌沿。表演由专注工作转为警觉，再落到压住恐惧后的主动隐瞒。摄影机开头保持固定，在她决定藏起登记簿时做一次很短、很慢的推进，终点仍保持既定轴线，将她的左手、工具盒和望向安全门的视线纳入同一画面。维修间底噪持续，试锁声和画外问话清楚置于门的方向，无音乐突入。5 秒内完成，结尾保持她仍坐着、左手把登记簿压在工具盒下、右手握笔停在桌沿、目光锁向右后侧安全门。
+> 场景：维修间，冷白顶灯，狭窄检修台和右后侧安全门清晰可见。人物：罗静坐在检修台边，左手按在翻开的登记簿上，右手握笔，目光落在页上。镜头编号：SHOT-EP001-014。时长：5 秒，最高画质，无水印。景别：中近景。机位：检修台正前方略偏右，保持安全门在她右后侧。运镜：开头固定，在她决定藏起登记簿时做一次很短、很慢的推进。画面内容：门外先传来一次短促的试锁声；她的笔尖立刻停住，目光先移向安全门，但身体没有起身。画外男声问“里面有人吗？”，她屏住一拍，没有回答，左手才把登记簿平稳滑入旁边工具盒下方，动作克制，避免纸页发声；右手始终握笔，最后停在桌沿。表演由专注工作转为警觉，再落到压住恐惧后的主动隐瞒。同期声：维修间底噪持续，试锁声和画外问话清楚置于门的方向，无音乐突入。连续性提醒：结尾保持她仍坐着、左手把登记簿压在工具盒下、右手握笔停在桌沿、目光锁向右后侧安全门。
 
 为何有效：开端只重复运动关键事实；动作按声音→接收→决定→隐藏排列；OS 不要求口型；camera 在选择时启动；结尾逐字段落到 accepted boundary，没有写下一镜。
 

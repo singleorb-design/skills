@@ -7,12 +7,12 @@
 
 > 来源：`image-prompt-specs.jsonl` 已接受快照 `<hash>`
 > 配方：`<recipe>@<version>` · 当前文本 `<hash>`
-> 范围：本文件仅提供提示词，不触发媒体服务；实际图片生产交 `$short-drama-produce`
+> 范围：本文件仅提供提示词，不触发媒体服务
 
-## `<display name>` · `<purpose>`
+## <中文资产名> · <中文用途说明>
 
-- **规格**：`IMG-<id>`
-- **绑定**：`<asset-id>` + `<variant-id>`
+- **内部规格**：`IMG-<id>`（仅供追踪，不作为可复制 Prompt 内容）
+- **绑定**：<中文资产名 + 中文造型/视角/状态说明；不要裸露 CHAR/LOOK/LOC/VIEW/PROP/PSTATE 内部 ID>
 - **用途**：<后续复用目标>
 - **参考图用途**：`<slot_id / order / reference>` 只决定 `<role / may_control>`；不得导入 `<must_not_control>`；检查状态 `<observation ref | unverified + risks>`；无参考则写“无”
 - **文字来源政策**：`exact_readable | graphic_only | no_readable_text | pending_creator_text`
@@ -21,7 +21,7 @@
 
 ### 可复制通用提示词
 
-> <自然中文正文。用途/主体与区分性锚点在前，状态、构图、空间/尺度、材质/光线、背景、文字政策、保持/排除依次展开。不要出现字段名、hash、审查话术或生成历史。>
+> <自然中文正文。用途/主体与区分性锚点在前，状态、构图、空间/尺度、材质/光线、背景、文字政策、保持/排除依次展开。不要出现字段名、hash、内部资产 ID、审查话术或生成历史。>
 
 ### 变体/编辑说明
 

@@ -1,0 +1,233 @@
+{
+  "artifacts": {
+    "EP001:asset-acceptance-decisions": {
+      "acceptance": {
+        "at": "2026-08-18T07:06:44.324996Z",
+        "decision": "accepted",
+        "note": "创作者明确回复“接受 EP001 资产”，记录资产内部 acceptance 所需决策引用。",
+        "outputs": {
+          "创作者决策/asset-decisions.jsonl": "13c08597e7f9eaaa19692bafcf0809677fd8bf007f9a006f623b70108be4c9bb"
+        }
+      },
+      "inputs": {},
+      "outputs": [
+        "创作者决策/asset-decisions.jsonl"
+      ],
+      "owner": "short-drama-assets",
+      "review": null,
+      "updated_at": "2026-08-18T07:06:44.325131Z"
+    },
+    "EP001:assets": {
+      "acceptance": null,
+      "inputs": {
+        "short-drama.json": "133f58e6aa11b39131746695fbf033c0b2b857789e65429b480cfd71a857f6e4",
+        "创作者决策/asset-decisions.jsonl": "13c08597e7f9eaaa19692bafcf0809677fd8bf007f9a006f623b70108be4c9bb",
+        "剧集/EP001/episode-card.json": "ab8a82c6e72d2fde029439eb5f54e9f6186673fe16af4f98851cbb25aede55ad",
+        "剧集/EP001/screenplay-index.jsonl": "a20e979a171f5d9261ea5891090e6c87ffb6cfb35041896e942cef93f9011c54",
+        "剧集/EP001/screenplay.md": "a3e5bb57337acd91db69aa1f5f7a013a23ed1404b8ddd3e4646c25da3b2861ad"
+      },
+      "outputs": [
+        "剧集/EP001/assets/continuity.jsonl",
+        "剧集/EP001/assets/decisions.jsonl",
+        "剧集/EP001/assets/occurrences.jsonl",
+        "设定集/characters.jsonl",
+        "设定集/location-views.jsonl",
+        "设定集/locations.jsonl",
+        "设定集/looks.jsonl",
+        "设定集/prop-states.jsonl",
+        "设定集/props.jsonl"
+      ],
+      "owner": "short-drama-assets",
+      "review": null,
+      "updated_at": "2026-08-18T09:26:30.652348Z"
+    },
+    "EP001:image-prompts": {
+      "acceptance": null,
+      "inputs": {
+        "short-drama.json": "133f58e6aa11b39131746695fbf033c0b2b857789e65429b480cfd71a857f6e4",
+        "剧集/EP001/assets/continuity.jsonl": "c20b8d7b10033132306711f92375ab504aa74b1b108333b34abbe1f6f99008bc",
+        "剧集/EP001/assets/decisions.jsonl": "c677756afb4a6a066e6e48541820f6cc846c5b566a4cb0378cbe9afe57dd688b",
+        "剧集/EP001/assets/occurrences.jsonl": "1d6c367bb73889a7c1d8c439f2c03c541ab6d981ad6ed9268fcab0df71dc6079",
+        "剧集/EP001/screenplay-index.jsonl": "a20e979a171f5d9261ea5891090e6c87ffb6cfb35041896e942cef93f9011c54",
+        "设定集/characters.jsonl": "cf946018e5c5f6a64b54e4c43daecc7660fa3cce1db748b6486ccd401fb9daa5",
+        "设定集/location-views.jsonl": "87a8046e6c6573c74d9a3831af54c80c485ebac27a42e8c84b58c17b2fd1bd15",
+        "设定集/locations.jsonl": "fc8e394918b908681b218823d655b05973943f29709ab712d09d16726dbc2708",
+        "设定集/looks.jsonl": "0a97e38ff2ac13377839448abc2a2ad7e0e70871e7ae19e9370fba29932466f1",
+        "设定集/prop-states.jsonl": "d417fa797f6cbd08ac7bd0ed67b55eb19f2e913f094375669390f59572df8f6d",
+        "设定集/props.jsonl": "b39551e19be5947dcf813f652beef39f2c7b6d1ed71f68563616d7fad1093f9b"
+      },
+      "outputs": [
+        "剧集/EP001/assets/image-prompt-specs.jsonl",
+        "剧集/EP001/assets/image-prompts.md"
+      ],
+      "owner": "short-drama-image-prompts",
+      "review": null,
+      "updated_at": "2026-08-18T09:26:30.630257Z"
+    },
+    "EP001:storyboard": {
+      "acceptance": null,
+      "inputs": {
+        "short-drama.json": "133f58e6aa11b39131746695fbf033c0b2b857789e65429b480cfd71a857f6e4",
+        "剧集/EP001/assets/continuity.jsonl": "c20b8d7b10033132306711f92375ab504aa74b1b108333b34abbe1f6f99008bc",
+        "剧集/EP001/episode-card.json": "ab8a82c6e72d2fde029439eb5f54e9f6186673fe16af4f98851cbb25aede55ad",
+        "剧集/EP001/screenplay-index.jsonl": "a20e979a171f5d9261ea5891090e6c87ffb6cfb35041896e942cef93f9011c54",
+        "剧集/EP001/screenplay.md": "a3e5bb57337acd91db69aa1f5f7a013a23ed1404b8ddd3e4646c25da3b2861ad",
+        "设定集/characters.jsonl": "cf946018e5c5f6a64b54e4c43daecc7660fa3cce1db748b6486ccd401fb9daa5",
+        "设定集/location-views.jsonl": "87a8046e6c6573c74d9a3831af54c80c485ebac27a42e8c84b58c17b2fd1bd15",
+        "设定集/locations.jsonl": "fc8e394918b908681b218823d655b05973943f29709ab712d09d16726dbc2708",
+        "设定集/looks.jsonl": "0ee06bb11c4f5a9caca257f7fc9080f2914eb628466d0a241954aef521172fbc",
+        "设定集/prop-states.jsonl": "ccde9c4efc97a0c96950af0475a0b7f71438c1ac7e74c026ef3a219bffc87ff4",
+        "设定集/props.jsonl": "2d4efc295b195fd2bc15d303c388cac5f36eb48dd509adc644f8a291a4fc9edc"
+      },
+      "outputs": [
+        "剧集/EP001/storyboard/coverage.json",
+        "剧集/EP001/storyboard/keyframe-prompts.md",
+        "剧集/EP001/storyboard/keyframes.jsonl",
+        "剧集/EP001/storyboard/shots.jsonl"
+      ],
+      "owner": "short-drama-storyboard",
+      "review": null,
+      "updated_at": "2026-08-18T09:07:16.039632Z"
+    },
+    "EP001:video-prompts": {
+      "acceptance": null,
+      "inputs": {
+        "short-drama.json": "133f58e6aa11b39131746695fbf033c0b2b857789e65429b480cfd71a857f6e4",
+        "剧集/EP001/screenplay-index.jsonl": "a20e979a171f5d9261ea5891090e6c87ffb6cfb35041896e942cef93f9011c54",
+        "剧集/EP001/storyboard/keyframe-prompts.md": "b409521da18a3c64eec936dd5c9bafbb02a10156085ab469a2fbec4cdf53e683",
+        "剧集/EP001/storyboard/keyframes.jsonl": "e9f7a4d3b96d2e2af93de3d1f8ad44fb92e928c8e1133ff66f8d74bc6bceb491",
+        "剧集/EP001/storyboard/shots.jsonl": "bb1e47c5f840c64c3bbeeebe80a41050e263bd28df894db39ff7aa5d8bdf2cf0",
+        "设定集/characters.jsonl": "cf946018e5c5f6a64b54e4c43daecc7660fa3cce1db748b6486ccd401fb9daa5",
+        "设定集/location-views.jsonl": "87a8046e6c6573c74d9a3831af54c80c485ebac27a42e8c84b58c17b2fd1bd15",
+        "设定集/locations.jsonl": "fc8e394918b908681b218823d655b05973943f29709ab712d09d16726dbc2708",
+        "设定集/looks.jsonl": "0ee06bb11c4f5a9caca257f7fc9080f2914eb628466d0a241954aef521172fbc",
+        "设定集/prop-states.jsonl": "ccde9c4efc97a0c96950af0475a0b7f71438c1ac7e74c026ef3a219bffc87ff4",
+        "设定集/props.jsonl": "2d4efc295b195fd2bc15d303c388cac5f36eb48dd509adc644f8a291a4fc9edc"
+      },
+      "outputs": [
+        "剧集/EP001/storyboard/motion-specs.jsonl",
+        "剧集/EP001/storyboard/video-prompts.md"
+      ],
+      "owner": "short-drama-video-prompts",
+      "review": null,
+      "updated_at": "2026-08-18T09:18:47.183140Z"
+    },
+    "EP001:write": {
+      "acceptance": {
+        "at": "2026-08-18T06:52:34.867185Z",
+        "decision": "accepted",
+        "note": "创作者明确回复“接受 EP001 剧本”。",
+        "outputs": {
+          "剧集/EP001/beats.jsonl": "8dab31a856f6d5241534da4ac2940a45ac0da7040c64e826706ff5438307d984",
+          "剧集/EP001/episode-card.json": "ab8a82c6e72d2fde029439eb5f54e9f6186673fe16af4f98851cbb25aede55ad",
+          "剧集/EP001/screenplay-index.jsonl": "a20e979a171f5d9261ea5891090e6c87ffb6cfb35041896e942cef93f9011c54",
+          "剧集/EP001/screenplay.md": "a3e5bb57337acd91db69aa1f5f7a013a23ed1404b8ddd3e4646c25da3b2861ad"
+        }
+      },
+      "inputs": {
+        "short-drama.json": "133f58e6aa11b39131746695fbf033c0b2b857789e65429b480cfd71a857f6e4",
+        "第001章_观测系评估无效.md": "59117c5b7cc27e7dfc6d1240b096007017b25d73a77ec1e45adfc48507d6a57c",
+        "项目开发/director-brief.md": "218939ed7bc6c53f9b178693a32632044fb9bd4988825f2dee5004c6efa1c720",
+        "项目开发/episode-map.jsonl": "e7e09edafcf0a1b3f48513658dc493deb05607e831ca8880d87351014599bed2"
+      },
+      "outputs": [
+        "剧集/EP001/beats.jsonl",
+        "剧集/EP001/episode-card.json",
+        "剧集/EP001/screenplay-index.jsonl",
+        "剧集/EP001/screenplay.md"
+      ],
+      "owner": "short-drama-write",
+      "review": null,
+      "updated_at": "2026-08-18T06:52:34.867337Z"
+    },
+    "PROJECT:creator-authority-decisions": {
+      "acceptance": {
+        "at": "2026-08-18T05:56:25.506047Z",
+        "decision": "accepted",
+        "note": "创作者确认赵莫离、诡核、镰刀鬼、王座空间为误放视觉参考，已从当前项目视觉方向删除。",
+        "outputs": {
+          "创作者决策/decisions.jsonl": "a9734e81c6ddaccb05cc250e1aeaed99a30a51bf6bed5a1ae6d77abc8b4d989d"
+        }
+      },
+      "inputs": {},
+      "outputs": [
+        "创作者决策/decisions.jsonl"
+      ],
+      "owner": "short-drama",
+      "review": null,
+      "updated_at": "2026-08-18T05:56:25.506209Z"
+    },
+    "PROJECT:development": {
+      "acceptance": {
+        "at": "2026-08-18T06:43:46.005631Z",
+        "decision": "accepted",
+        "note": "创作者此前已接受开发产物；本次仅修复 episode-map.jsonl 为 20 行合法 JSONL 后重新接受。",
+        "outputs": {
+          "项目开发/creative-brief.md": "dcd2e642dc16c604ef17a90f8fd81e4547eaed67edb47729a0da45ceabd1a86f",
+          "项目开发/director-brief.md": "218939ed7bc6c53f9b178693a32632044fb9bd4988825f2dee5004c6efa1c720",
+          "项目开发/episode-map.jsonl": "e7e09edafcf0a1b3f48513658dc493deb05607e831ca8880d87351014599bed2",
+          "项目开发/story-engine.md": "1062a9eaca8b4b2b2f3f4f4932bd66775cfaa3dd0efbbd33680bf859a93ab326"
+        }
+      },
+      "inputs": {
+        "short-drama.json": "133f58e6aa11b39131746695fbf033c0b2b857789e65429b480cfd71a857f6e4",
+        "第001章_观测系评估无效.md": "59117c5b7cc27e7dfc6d1240b096007017b25d73a77ec1e45adfc48507d6a57c",
+        "第002章_后勤评级组的破椅子.md": "25be995c1eedc177369ede37c780dc35f9f83220fc3966d51866fab281620d9f",
+        "第003章_被标错的等级.md": "fb4bfdfe5afe137a48504bd1c0061e5bbf033933324e3637dcd58fee1cd4ac61",
+        "第004章_我要随队.md": "5358b20065073eccfe77fd2ba09301d6f119c373f4d9f4dd228e10208430dffd",
+        "第005章_后勤的眼睛.md": "aaf47346a47efefb29c01358e4c19cec347bb0571a88e43f38372490b8b01ea4",
+        "第006章_雾里不该有的东西.md": "3ae46b4ac72baef23ed451b57b3c31dbefe159cf83f12441e7e97f21ba92df95",
+        "第007章_喊停的废点.md": "f023f546ae36cb3a5e94ca9d6eaebde5aa8533f13aceecec38ae119bae41b9d3",
+        "第008章_会学习的猎物.md": "666ed0ef69f7de033b5db84e626f71beef00fbadfff8edae3b6abf0dd807f955",
+        "第009章_以命争来的窗口.md": "ed43a95fe6f0d02a7325e4e5ff177b8de83025511e54a8176eee15f356ba425f",
+        "第010章_全靠那个后勤的.md": "c848aae50f38045189d4df1cf15d55d4d40645b1f32ef11f95d4fbd8a0652fcd",
+        "第011章_评估科的传唤.md": "c63e26d117cf2d2a66bee59548787af978eb35bd1f256be2a44e8b182bb114b9",
+        "第012章_我不服.md": "e894515ad59e80e2445d8918098e1b9b32910a1274b9644fd27ac72f76392235",
+        "第013章_第一场验证.md": "92c33d40e0f6bd2893b83941e162f7226266939c8591e137ccc566610ac0539a",
+        "第014章_动态的也不怕.md": "7ccb05ea3098b236f45501ba53b1e0abe5162095551aaac40c6eb5f6aad11c44",
+        "第015章_陆铮的局.md": "46f4556fca8ce17fddeb71fbe25824a74940a1a4471b77db2b9abc9933242e70",
+        "第016章_局中局.md": "61416f333d7ceca7a0f25ff9313b3ca9c896a2dd268fb9dcdb3cfed2c56a49be",
+        "第017章_救你不是因为你值得.md": "6b459f622fdf64ba901a79b9e83fc047c38dcd961bfcd0ee5df91fd957133570",
+        "第018章_功过.md": "0662ec3b45aa0686c2bac14d767edfc444a1e30c4dfddb7d124f0ef0d5312444",
+        "第019章_变多的变异种.md": "12b3727c92796075b5c6a299bb50e0e0932fae33acebeddebf92e81228b70060",
+        "第020章_正式跟队资格.md": "a479df99ad1031e3051a0116f898493a54cb9288ec8333282995309bcf5c5e5b"
+      },
+      "outputs": [
+        "项目开发/creative-brief.md",
+        "项目开发/director-brief.md",
+        "项目开发/episode-map.jsonl",
+        "项目开发/story-engine.md"
+      ],
+      "owner": "short-drama-develop",
+      "review": null,
+      "updated_at": "2026-08-18T06:43:46.005756Z"
+    }
+  },
+  "authority": {
+    "/creator_authority/delivery_surface": {
+      "decision": "创作者决策/decisions.jsonl#CD-SURFACE-001",
+      "set_at": "2026-08-18T05:56:37.436264Z",
+      "value_sha256": "4bb96214ad73281cd132419f42274f1d69798bd8e0ca0e0d3b0ec2bfb34ea45f"
+    },
+    "/creator_authority/production_profile": {
+      "decision": "创作者决策/decisions.jsonl#CD-PROFILE-001",
+      "set_at": "2026-08-18T05:56:37.429573Z",
+      "value_sha256": "10dcfde71da3d577d42d686a3be3a77c25bd576ecd18cafcbe1f639f22c27bf8"
+    },
+    "/creator_authority/visual_direction": {
+      "decision": "创作者决策/decisions.jsonl#CD-VISUAL-002",
+      "set_at": "2026-08-18T05:56:37.433144Z",
+      "value_sha256": "c7454add1cb1fb39df0f3a8a851a12f707a68cf0509f75b6e36723d0b3463e1e"
+    },
+    "/format/target_seconds_per_episode": {
+      "decision": "创作者决策/decisions.jsonl#CD-LENGTH-001",
+      "set_at": "2026-08-18T05:56:37.426787Z",
+      "value_sha256": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306"
+    }
+  },
+  "last_action": "published",
+  "project_id": "SD-986172C3A345",
+  "project_layout_mode": "canonical",
+  "schema_version": "2.0",
+  "updated_at": "2026-08-18T09:26:30.652492Z"
+}

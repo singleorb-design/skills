@@ -116,6 +116,17 @@ PURPOSES = {
     "edit_delta",
     "lookdev_frame",
 }
+CHARACTER_SHEET_REQUIRED_PROMPT_TERMS = {
+    "性别或性别呈现": ("男性", "女性", "性别", "性别呈现", "男", "女"),
+    "角色肖像": ("角色肖像", "肖像"),
+    "面部细节": ("面部细节", "脸部细节", "眉眼", "五官"),
+    "正视图": ("正视图", "正面视图", "正面"),
+    "侧视图": ("侧视图", "侧面视图", "侧面"),
+    "后视图": ("后视图", "背面视图", "背面"),
+    "细节展示": ("细节展示", "细节区", "局部放大", "服装细节"),
+    "材质细节": ("材质细节", "材质展示", "PBR", "材质"),
+    "色彩参考": ("色彩参考", "颜色参考", "色板"),
+}
 VENDOR_FIELDS = {
     "authorization",
     "credential",
@@ -296,6 +307,19 @@ def validate_asset_spec(
             negatives = " ".join(str(item).casefold() for item in record.get("negative_constraints", []))
             if "no text" in negatives or "无文字" in negatives:
                 raise ValidationError(f"{label}: readable text conflicts with a no-text constraint")
+
+    if record["purpose"] == "character_sheet":
+        prompt = text(record, "generic_prompt", label)
+        missing = [
+            name
+            for name, terms in CHARACTER_SHEET_REQUIRED_PROMPT_TERMS.items()
+            if not any(term in prompt for term in terms)
+        ]
+        if missing:
+            raise ValidationError(
+                f"{label}: character_sheet generic_prompt missing required production-sheet terms: "
+                + ", ".join(missing)
+            )
 
 
 def validate_lookdev_spec(

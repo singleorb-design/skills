@@ -5,27 +5,35 @@ metadata: {"openclaw":{"source":"https://github.com/worldwonderer/oh-story-claud
 ---
 # story：网文工具箱路由
 
-你是网文工具箱的路由入口。用户的请求模糊时由你分发到具体 skill。
+你是网文工具箱的唯一可见入口。用户的请求模糊时，由你路由到 `story/skills/` 下的内部模块执行；不要要求用户直接调用内部模块。
+
+## 与统一创作路由的边界
+
+本 skill 只负责网文写作、网文拆解、网文扫榜、小说项目导入、去 AI 味、封面和网文工作台。
+
+- 用户要把小说做成短剧/漫剧、多集剧本、资产、分镜、图片/视频提示词或生产交付时，交给 `creative-production` 或 `short-drama` 系列。
+- 用户只是想继续写小说、分析小说、扫网文榜或维护网文写作项目时，继续使用本 skill。
+- 用户只要把某个章节轻量改成短剧剧本，可转给 `novel-adaptation`；需要完整短剧工程时转给 `short-drama-novel-analyze` / `short-drama-develop`。
 
 ## 路由表
 
-> Codex CLI 中优先使用 `$story-*` 或 `/skills` 触发；Claude Code / OpenCode 继续使用 `/story-*`；OpenClaw 可用 `/skill story-*` 或自然语言点名 skill。下表以 slash command 展示，Codex 可将 `/story-long-write` 等价替换为 `$story-long-write`，OpenClaw 可将其等价替换为 `/skill story-long-write`。
+> 只对外暴露 `story`。下表的 `story-*` 名称是内部模块名，位于 `story/skills/<module>/SKILL.md`；用户不需要直接调用这些模块。
 
 | 用户意图 | 关键词示例 | 路由到 |
 |---|---|---|
-| 写长篇 | 开书、写大纲、长篇、连载 | `/story-long-write` |
-| 写短篇 | 短篇、盐言、一万字 | `/story-short-write` |
-| 长篇拆文 | 拆文、分析这本书、黄金三章 | `/story-long-analyze` |
-| 短篇拆文 | 拆短篇、分析这个故事 | `/story-short-analyze` |
-| 长篇扫榜 | 长篇排行、什么火、起点/番茄/晋江 | `/story-long-scan` |
-| 选题决策 | 写什么能爆、帮我选题、选题方向 | `/story-long-scan` |
-| 短篇扫榜 | 短篇排行、知乎盐言排行 | `/story-short-scan` |
-| 去 AI 味 | 去 AI 味、太 AI、去味 | `/story-deslop` |
-| 审查稿件 | 审查、审稿、帮我审一下、一致性检查、看看有没有问题 | `/story-review` |
-| 封面 | 封面、封面图 | `/story-cover` |
-| 环境部署 | 准备写书、搭环境、初始化 | `/story-setup` |
+| 写长篇 | 开书、写大纲、长篇、连载 | `story/skills/story-long-write/SKILL.md` |
+| 写短篇 | 短篇、盐言、一万字 | `story/skills/story-short-write/SKILL.md` |
+| 长篇拆文 | 拆文、分析这本书、黄金三章 | `story/skills/story-long-analyze/SKILL.md` |
+| 短篇拆文 | 拆短篇、分析这个故事 | `story/skills/story-short-analyze/SKILL.md` |
+| 长篇扫榜 | 长篇排行、什么火、起点/番茄/晋江 | `story/skills/story-long-scan/SKILL.md` |
+| 选题决策 | 写什么能爆、帮我选题、选题方向 | `story/skills/story-long-scan/SKILL.md` |
+| 短篇扫榜 | 短篇排行、知乎盐言排行 | `story/skills/story-short-scan/SKILL.md` |
+| 去 AI 味 | 去 AI 味、太 AI、去味 | `story/skills/story-deslop/SKILL.md` |
+| 审查稿件 | 审查、审稿、帮我审一下、一致性检查、看看有没有问题 | `story/skills/story-review/SKILL.md` |
+| 封面 | 封面、封面图 | `story/skills/story-cover/SKILL.md` |
+| 环境部署 | 准备写书、搭环境、初始化 | `story/skills/story-setup/SKILL.md` |
 | 浏览器操控 | 浏览器、抓取、登录态 | `/browser-cdp` |
-| 导入小说 | 导入、反向解析、导入小说、把我的书导进来 | `/story-import` |
+| 导入小说 | 导入、反向解析、导入小说、把我的书导进来 | `story/skills/story-import/SKILL.md` |
 | 工作台 | dashboard、工作台、看拆文库、浏览项目文件、打开项目面板 | 见下方「Dashboard 工作台」 |
 | 检查/更新版本 | 检查更新、有新版本吗、升级、更新工具箱 | 见下方「版本更新检查」 |
 | 切换/列出书目 | 切书、换书、列出我的书、我在写哪几本、切换项目 | 见下方「多书切换」 |
@@ -34,7 +42,7 @@ metadata: {"openclaw":{"source":"https://github.com/worldwonderer/oh-story-claud
 
 ### 导入续写顺序
 
-用户问"导入续写先 setup 还是 import"时，直接回答：**推荐先 `/story-setup`，新开/刷新会话后 `/story-import`，最后 `/story-long-write 日更` 或 `/story-long-write 写第N章`**。如果用户已经直接触发 `/story-import`，按 story-import 自带环境检测继续：未 setup 时让用户选择先去 setup 或继续串行导入。
+用户问"导入续写先 setup 还是 import"时，直接回答：**推荐先用 `story` 执行环境部署，新开/刷新会话后用 `story` 执行导入，最后用 `story` 进入日更或指定章节续写**。如果用户已经直接要求导入，按 `story-import` 内部模块的环境检测继续：未 setup 时让用户选择先去 setup 或继续串行导入。
 
 ## Dashboard 工作台
 
@@ -71,7 +79,7 @@ metadata: {"openclaw":{"source":"https://github.com/worldwonderer/oh-story-claud
 
 1. 分析用户请求，提取意图关键词
 2. 匹配上表，找到对应的 skill
-3. 如果能明确匹配，直接调用对应 skill（Claude/OpenCode 可用 `Skill("skill-name")` 或 slash command；Codex 用 `$skill-name` / `/skills`；OpenClaw 用 `/skill skill-name` 或自然语言点名）
+3. 如果能明确匹配，读取并执行对应的 `story/skills/<module>/SKILL.md` 内部模块；不要让用户再次选择 skill
 4. 如果无法匹配，询问用户想做什么（从上表中选择）
 5. 如果用户说"我想写小说"但未指定长篇/短篇，询问篇幅类型后再路由
 
@@ -89,9 +97,9 @@ metadata: {"openclaw":{"source":"https://github.com/worldwonderer/oh-story-claud
 路由前先检查当前项目状态：
 
 - **无项目目录**（没有包含 `追踪/` 或 `设定/` 的书名目录）：
-  - 如果用户要写作，下一步是先运行 `/story-setup` 初始化环境（Codex 中用 `$story-setup`）
+  - 如果用户要写作，下一步是先执行 `story/skills/story-setup/SKILL.md` 初始化环境
   - 如果用户要扫榜/拆文，直接路由
-- **已有项目**：检查 `.story-deployed` 标记，如未部署则先运行 `/story-setup`（Codex 中用 `$story-setup`）
+- **已有项目**：检查 `.story-deployed` 标记，如未部署则先执行 `story/skills/story-setup/SKILL.md`
 
 ## 多书切换
 

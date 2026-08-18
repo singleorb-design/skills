@@ -1,26 +1,33 @@
 ---
 name: short-drama-storyboard
-description: 把已接受的中文短剧剧本和资产转成原文落实表、有戏剧动机的镜头、连续性边界与冻结关键帧提示词；关键场次可先做场次视觉计划或 Coverage Audition 比较真正不同的导演方案。用户提出“拆分镜/设计镜头/做镜头表”“场次视觉计划/调度故事板”“比较导演方案/Coverage Audition”“写首帧/关键帧提示词”“检查轴线、站位、视线、持物连续性”，或需要在不生成媒体的前提下把竖屏短剧、漫剧的剧本内容转成可拍的画面时使用。
+description: 把已接受的中文短剧剧本和资产转成原文落实表、有戏剧动机的镜头表、镜头信息和连续性边界；关键场次可先做场次视觉计划或 Coverage Audition 比较真正不同的导演方案。后续视频提示词直接读取场景、人物、镜头编号、景别、机位、运镜、画面内容、对白/声音和连续性边界。用户提出“拆分镜/设计镜头/做镜头表”“场次视觉计划/调度故事板”“比较导演方案/Coverage Audition”“检查轴线、站位、视线、持物连续性”，或需要在不生成媒体的前提下把竖屏短剧、漫剧的剧本内容转成可拍的镜头信息时使用。
 license: MIT
 ---
 
-# 短剧分镜与冻结关键帧
+# 短剧分镜与镜头信息
 
-先守住故事内容，再安排原文落实、空间和镜头，最后写冻结关键帧。不在这里写随时间
-变化的运动提示词，也不改写剧本或资产事实。
+先守住故事内容，再安排原文落实、空间、镜头信息和连续性边界。不在这里写随时间
+变化的运动提示词，也不改写剧本或资产事实。视频提示词阶段直接使用本阶段输出的场景、人物、镜头编号、景别、机位、运镜、
+画面内容、对白/声音和起止边界。
 
 镜头目的、边界说明与场次视觉计划是创作者读的：项目内跟随 `short-drama.json#/language`，
-独立运行时跟随用户使用的语言。关键帧的**可复制提示词正文**在项目内跟随
-`#/format/prompt_language`，独立运行时由用户指定、未指定则为 `en`。不要用
-其中一个推断另一个。ID、规则编号和字段名在两者之下都保持原样。
+独立运行时跟随用户使用的语言。ID、规则编号和字段名在两者之下都保持原样。
+
+面向创作者阅读的 Markdown 要使用中文可读名称与状态描述，不裸露
+`CHAR-*`、`LOOK-*`、`LOC-*`、`VIEW-*`、`PROP-*`、`PSTATE-*` 这类内部资产 ID。内部 ID 只保留在
+`shots.jsonl` 的 `asset_bindings`、`location_binding`、`source_refs` 等机器追踪字段。
+例如可复制正文写“地点为临渊分部评级大厅，评级日上午视角；资产为顾昀的评级日基础制服、
+战力检测仪显示‘评估无效’”，不要写
+`LOC-LINYUAN-RATING-HALL / VIEW-RATING-HALL-TESTING-MORNING` 或
+`CHAR-GUYUN + LOOK-GUYUN-RATING-DAY`。
 
 ## Quick Start
 
-离线验证时长合计和关键帧边界绑定的正反例：
+离线验证时长合计：
 
 ```bash
 python3 {技能目录}/scripts/selftest.py
-python3 {技能目录}/scripts/storyboard_check.py <coverage.json> --shots <shots.jsonl> --keyframes <keyframes.jsonl>
+python3 {技能目录}/scripts/storyboard_check.py <coverage.json> --shots <shots.jsonl>
 ```
 
 ## 开始前
@@ -40,8 +47,7 @@ python3 {技能目录}/scripts/storyboard_check.py <coverage.json> --shots <shot
   若状态为 `unset`，就向创作者给出选择，不从对话记忆补造。
 
 设计原文落实、场面调度、摄影机和剪切时读
-[shot-craft.md](references/shot-craft.md)；只有写冻结帧时读
-[keyframe-craft.md](references/keyframe-craft.md)。需要制作端的时长依据、景别与运镜
+[shot-craft.md](references/shot-craft.md)。需要制作端的时长依据、景别与运镜
 词表或时间片写法时读 [production-shot-grammar.md](references/production-shot-grammar.md)。
 关键场次需要先组织整场的立场、空间、摄影与声音运动时读
 [scene-visual-plan.md](references/scene-visual-plan.md)；第一种合理拍法不应直接成为唯一答案时加读
@@ -52,9 +58,9 @@ python3 {技能目录}/scripts/storyboard_check.py <coverage.json> --shots <shot
 
 - 竖屏多人、单房对白、证据揭示、群体轴线或门内外视角：
   [blocking-playbooks.md](references/blocking-playbooks.md)
-- 需要查看“剧本 → 原文落实 → 镜头 → 关键帧”的完整正例，或对白表演括注
-  `（情绪）` 怎样同源投影到本镜表演状态与下游 `delivery`：
-  [screenplay-to-keyframe-example.md](references/screenplay-to-keyframe-example.md)
+- 需要查看对白表演括注 `（情绪）` 怎样同源投影到本镜表演状态与下游 `delivery` 时，
+  优先读取 [shot-craft.md](references/shot-craft.md) 与
+  [production-shot-grammar.md](references/production-shot-grammar.md)。
 
 ## 每轮的工作单元
 
@@ -124,12 +130,12 @@ python3 {技能目录}/scripts/storyboard_check.py <coverage.json> --shots <shot
 - 有权威性的镜头开始边界和结束边界。
 
 可见字样必须通过 `text_treatment_refs` 指向资产负责人已接受的文字政策。预览只能
-指向带 `authority: candidate` 的候选政策。镜头和关键帧可以决定构图怎样让文字可见，
+指向带 `authority: candidate` 的候选政策。镜头可以决定构图怎样让文字可见，
 但不得把 `exact_readable` 偷换成装饰字、凭空写新文案，或用自由文本代替政策引用。
 
 需要的资产或状态缺失、含混时，向资产或编剧环节提出修订，不要猜绑定关系。
 若创作者要求从头到尾预览，只能针对唯一且不是 `unresolved` 的提案建立临时的原文落实、
-镜头和关键帧。候选引用要明确标为待确认，不得写成已接受的绑定，
+镜头。候选引用要明确标为待确认，不得写成已接受的绑定，
 也不得获得最终批准。
 
 ### 5. 设计能够制作的镜头
@@ -139,44 +145,37 @@ python3 {技能目录}/scripts/storyboard_check.py <coverage.json> --shots <shot
 戏剧价值时就合并。
 
 上游明确的事件先后也是故事事实，不是可以为省镜头而重排的素材。把相邻镜头的开始/结束
-边界顺读一遍：冻结首帧不得提前包含本镜随后才发生的认出、松手、决定或持物变化；合并镜头
+边界顺读一遍：镜头起点不得提前包含本镜随后才发生的认出、松手、决定或持物变化；合并镜头
 也只能压缩停留，不能让后发生的接收跑到前一个动作之前。
 
 时长表示剪辑意图。只有明确的计时算术可以机械检查；一般的可拍性必须结合本镜内容判断。
 
-### 6. 默认每镜一个冻结关键帧
+### 6. 只交付镜头信息
 
-使用 [keyframe-template.jsonl](assets/keyframe-template.jsonl) 写结构化来源，发布为
-`剧集/<EP>/storyboard/keyframes.jsonl`；再用
-[keyframe-prompts.md](assets/keyframe-prompts.md) 渲染可复制的派生文本。结构化关键帧
-保存只属于单帧的选择；Markdown 不是第二份事实来源。
+当前视频生成流程按文生视频/全能参考思路执行：后续 `$short-drama-video-prompts` 直接从已接受剧本、资产和 `shots.jsonl`
+读取场景、人物、镜头编号、景别、机位、运镜、画面内容、对白/声音和连续性边界，编写可复制
+视频 Prompt。
 
-把已接受镜头的开始边界和准确资产版本，落到一个可以同时存在的瞬间：焦点、构图、
-摄影机与镜头焦段、空间锚点、姿态、目光、双手与持物、表情、光线、排除项。
-
-关键帧不得包含“先、再、最后”、表演变化过程、运镜过程或正在变化的环境；时间变化
-交给 `$short-drama-video-prompts`。
+本阶段不产出图片 Prompt，不产出单帧图，不把任何单帧图作为视频生成前置条件。
 
 ### 7. 校验并呈现
 
-先做原文落实、参考图权限和连续性的结构检查，再按制作资料自检。
+先做原文落实和连续性的结构检查，再按制作资料自检。
 候选预览也必须精确加总逐镜数值时长；若仍有未定时长或尚未完成这笔账，宁可省略总时长并
 列出未决项，也不要写一个与镜头表不一致的约数。
 
-时长账目与关键帧边界这两项是纯记账，交给
+时长账目是纯记账，交给
 [storyboard_check.py](scripts/storyboard_check.py) 核对，不要用人工目测代替：
 
 ```bash
 python3 <skill-dir>/scripts/storyboard_check.py 剧集/EP001/storyboard/coverage.json \
   --shots 剧集/EP001/storyboard/shots.jsonl \
-  --keyframes 剧集/EP001/storyboard/keyframes.jsonl \
   --project short-drama.json
 ```
 
-它只做算术和结构比对：本集时长总和是否等于各镜头 `duration_seconds` 之和、覆盖列出的
+脚本只做算术和结构比对：本集时长总和是否等于各镜头 `duration_seconds` 之和、覆盖列出的
 镜头有没有既不计入也不挂起、有没有边界条目整条写成「同上」「位置不变」这类回指、
-每张关键帧是否声明了 `boundary_role` 并绑定对应边界字段、
-同一镜头的同一端有没有两张关键帧、每条引用的 `src` 能否在本文件 `sources` 里解析到一个
+每条引用的 `src` 能否在本文件 `sources` 里解析到一个
 上游快照。有 `--project` 且项目声明了每集目标时长时，还会核对
 带符号差值。**差值不是缺陷**，脚本只检查它算得对不对。
 
@@ -201,7 +200,7 @@ python3 <skill-dir>/scripts/storyboard_check.py 剧集/EP001/storyboard/coverage
 
 1. 尚未落实的原文与 `unresolved` 项；
 2. 按场分组的镜头表；
-3. 可复制的关键帧提示词；
+3. 交给视频提示词阶段的镜头信息摘要；
 4. 相对剧本原意发生的差异；
 5. 需要创作者接受的选择。
 
@@ -211,7 +210,7 @@ python3 <skill-dir>/scripts/storyboard_check.py 剧集/EP001/storyboard/coverage
 ## 修订
 
 若运动提示词环节要求修改镜头开始或结束边界，负责人仍是本技能。对照剧本原意审查
-提议，修改当前有界范围的镜头与关键帧，并展示哪些旧产物已经关闭或需要刷新。运动提示词与
+提议，修改当前有界范围的镜头。运动提示词与
 终审属于后续的独立工作单元，本轮只报告它们的影响范围。
 运动提示词文件不得悄悄变成第二份边界事实。
 镜头重排、插入、拆分或合并时读取
@@ -227,8 +226,6 @@ python3 <skill-dir>/scripts/storyboard_check.py 剧集/EP001/storyboard/coverage
 - 外部制作单位不等于创作镜头本身的编号。
 - 镜头数量、每次切镜秒数、焦段分布都不是通用定律。
 - 新增或删除故事事实，必须先由编剧环节修订。
-- 创作者要求把已接受关键帧实际生成图片时，连同绑定和参考文件交给
-  `$short-drama-produce`；由生产技能展示任务预览并取得明确确认，本技能不调用媒体服务。
 
 ## 所有产物
 
@@ -237,5 +234,3 @@ python3 <skill-dir>/scripts/storyboard_check.py 剧集/EP001/storyboard/coverage
   默认不进执行交付包；accepted 后打包时显式传 `--omit`，不会按文件名静默排除）
 - `剧集/<EP>/storyboard/scene-visual-plans/<SC>.jsonl`（仅关键场次需要场次计划时；每场独立接受）
 - `剧集/<EP>/storyboard/shots.jsonl`
-- `剧集/<EP>/storyboard/keyframes.jsonl`
-- `剧集/<EP>/storyboard/keyframe-prompts.md`（仅派生文本）

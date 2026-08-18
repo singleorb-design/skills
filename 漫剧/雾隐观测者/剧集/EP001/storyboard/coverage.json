@@ -1,0 +1,1082 @@
+{
+  "sources": {
+    "shots": {
+      "owner": "short-drama-storyboard",
+      "artifact": "剧集/EP001/storyboard/shots.jsonl",
+      "hash": "candidate"
+    },
+    "screenplay-index": {
+      "owner": "short-drama-write",
+      "artifact": "剧集/EP001/screenplay-index.jsonl",
+      "hash": "a20e979a171f5d9261ea5891090e6c87ffb6cfb35041896e942cef93f9011c54"
+    },
+    "short-drama": {
+      "owner": "short-drama",
+      "artifact": "short-drama.json",
+      "hash": "133f58e6aa11b39131746695fbf033c0b2b857789e65429b480cfd71a857f6e4"
+    }
+  },
+  "episode_id": "EP001",
+  "dispositions": [
+    {
+      "block_id": "BLK-EP001-SC001-H01",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-001",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC001-A01",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-001",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC001-P01",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-001",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC001-P02",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-002",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC001-A02",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-002",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC001-A03",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-002",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC001-A04",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-002",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC001-A05",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-002",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC001-A06",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-002",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC001-A07",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-002",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC001-D01",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-002",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC001-A08",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-003",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC001-P03",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-003",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC001-P04",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-003",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC001-A09",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-003",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC001-P05",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-003",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC001-A10",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-003",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC001-A11",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-003",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC001-A12",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-003",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC001-D02",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-004",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC001-A13",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-004",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-H01",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-005",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-A01",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-004",
+          "authority": "candidate"
+        },
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-005",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-A02",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-005",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-A03",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-005",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-A04",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-005",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-P01",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-005",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-A05",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-006",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-A06",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-006",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-D01",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-006",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-A07",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-006",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-A08",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-006",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-P02",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-006",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-A09",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-006",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-D02",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-007",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-A10",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-007",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-D03",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-007",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-A11",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-007",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-A12",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-007",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-A13",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-007",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-A14",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-007",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-A15",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-007",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-A16",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-007",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC002-P03",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-007",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC003-H01",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-008",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC003-A01",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-008",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC003-D01",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-008",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC003-A02",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-008",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC003-A03",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-008",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC003-D02",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-008",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC003-A04",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-009",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC003-A05",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-009",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC003-A06",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-009",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC003-A07",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-009",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC003-A08",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-009",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC003-A09",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-009",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC003-D03",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-010",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC003-A10",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-010",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC003-D04",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-010",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC003-A11",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-010",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC003-A12",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-010",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC003-A13",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-011",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC003-D05",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-011",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC003-P01",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-011",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC004-H01",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-012",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC004-A01",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-011",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC004-A02",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-012",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC004-A03",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-012",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC004-A04",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-012",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC004-A05",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-012",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC004-A06",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-012",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC004-A07",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-012",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC004-A08",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-013",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC004-A09",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-013",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC004-P01",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-013",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC004-A10",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-013",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC004-A11",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-014",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC004-A12",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-014",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC004-A13",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-014",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC004-A14",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-015",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC004-A15",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-015",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC004-P02",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-015",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC004-D01",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-016",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC004-P03",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-017",
+          "authority": "candidate"
+        }
+      ]
+    },
+    {
+      "block_id": "BLK-EP001-SC004-P04",
+      "status": "covered",
+      "reason": "EP001 分镜候选覆盖该剧本块的画面、对白、生产标签或转场职责。",
+      "shot_refs": [
+        {
+          "src": "shots",
+          "record_id": "SHOT-EP001-018",
+          "authority": "candidate"
+        }
+      ]
+    }
+  ],
+  "episode_duration": {
+    "shot_seconds_total": 100,
+    "counted_shot_ids": [
+      "SHOT-EP001-001",
+      "SHOT-EP001-002",
+      "SHOT-EP001-003",
+      "SHOT-EP001-004",
+      "SHOT-EP001-005",
+      "SHOT-EP001-006",
+      "SHOT-EP001-007",
+      "SHOT-EP001-008",
+      "SHOT-EP001-009",
+      "SHOT-EP001-010",
+      "SHOT-EP001-011",
+      "SHOT-EP001-012",
+      "SHOT-EP001-013",
+      "SHOT-EP001-014",
+      "SHOT-EP001-015",
+      "SHOT-EP001-016",
+      "SHOT-EP001-017",
+      "SHOT-EP001-018"
+    ],
+    "unresolved_durations": [],
+    "target_ref": {
+      "src": "short-drama",
+      "field": "/format/target_seconds_per_episode"
+    },
+    "target_seconds": 100,
+    "delta_seconds": 0,
+    "disposition": "within_creator_tolerance"
+  },
+  "screenplay_ref": {
+    "src": "screenplay-index"
+  },
+  "status": "candidate"
+}

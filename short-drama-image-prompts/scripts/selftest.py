@@ -51,6 +51,14 @@ def main() -> int:
     leaked[0]["provider"] = "example"
     fail(leaked, sources, "provider execution fields")
 
+    missing_character_sheet_terms = copy.deepcopy(records)
+    missing_character_sheet_terms[0]["generic_prompt"] = "年轻女性角色林岚，深蓝雨衣，中性背景。"
+    fail(
+        missing_character_sheet_terms,
+        sources,
+        "character_sheet generic_prompt missing required production-sheet terms",
+    )
+
     nested_provider = copy.deepcopy(records)
     nested_provider[0]["reference_bindings"][0]["provider"] = "example"
     fail(nested_provider, sources, "reference_bindings[0].provider")
@@ -78,7 +86,7 @@ def main() -> int:
         slot["artifact_ref"] = expanded(slot["artifact_ref"], sources)
     require(validate_records(inline, {})["specs"] == 1, "inline snapshots resolve without sources")
 
-    print("10 self-tests passed")
+    print("11 self-tests passed")
     return 0
 
 

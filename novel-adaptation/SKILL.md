@@ -2,7 +2,8 @@
 name: novel-adaptation
 description: >
   Use when 用户需要把小说、网络小说、短篇小说、小说章节或片段改编成微短剧、短剧、AI 漫剧、
-  动漫剧本或影视剧本，或需要续写上一集、修改已有改编剧本。
+  动漫剧本或影视剧本，或需要续写上一集、修改已有改编剧本。也用于影视编剧创作、
+  原创化改编、IP 原创化、故事换核、人物/世界观重建和影视方案开发。
 ---
 
 # Novel Adaptation Skill
@@ -22,6 +23,22 @@ description: >
 默认优先针对：
 
 > 约 1 分钟一集的短剧 / AI 漫剧。
+
+## 与短剧工程流的边界
+
+- 用户只要求把一章、一段或一组情节直接改成短剧/AI 漫剧/影视剧本时，使用本 skill，直接交付正式剧本。
+- 用户要评估整部长篇是否值得改、建立章节索引、提取剧情单元、形成分集候选时，使用 `short-drama-novel-analyze`。
+- 用户要把小说或多集材料立成可持续的短剧/漫剧项目，并继续做资产、分镜、图片提示词、视频提示词、生产和审查时，进入 `short-drama` 系列流程。
+- 用户只是想继续写原来的网文，不要改成剧本时，使用 `story-long-write` 或 `story-short-write`。
+
+## 影视原创化与方案开发
+
+当用户要求把素材/IP/既有剧情做原创化重构、降低相似性风险、从模糊创意发展影视方案时，自动读取对应参考规则：
+
+- 影视编剧创作：`references/xiaoluo/xiaoluo-film-screenwriting.md`
+- 原创化改编：`references/xiaoluo/xiaoluo-original-screenplay-adaptation.md`
+
+这些参考扩展的是创作方法，不改变本 skill 的默认边界：轻量小说/片段改剧本仍直接交付；多集工程、资产、分镜和生产链路仍回到 `short-drama` 系列。
 
 ---
 

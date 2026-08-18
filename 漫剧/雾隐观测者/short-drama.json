@@ -1,0 +1,49 @@
+{
+  "created_at": "2026-08-18T05:52:12.911798Z",
+  "creator_authority": {
+    "constraints": [],
+    "decisions_artifact": "创作者决策/",
+    "delivery_surface": {
+      "aspect": "16:9",
+      "overlay_regions": [],
+      "platform": "红果短剧",
+      "source_ref": "creator-confirmed-chat",
+      "status": "accepted"
+    },
+    "production_profile": {
+      "choices": {
+        "aspect_ratio": "16:9",
+        "engine_material_target": "虚幻5引擎材质，超真实质感，电影级质感",
+        "motion_quality_boundary": "杜绝动作迟钝僵硬",
+        "production_form": "3D动画",
+        "style_core": "3D国创都市灵异风格"
+      },
+      "status": "accepted"
+    },
+    "visual_direction": {
+      "choices": {
+        "atmosphere": "冷硬、克制、悬疑、临战压迫；雾气沿地面、墙角和雾兽甲壳缝隙流动，强调未知危险和顾昀看见隐藏信息的异能优势",
+        "lighting": "低照度、高反差影调；室内以顶灯、检测仪冷光和金属反射塑造压迫感；雾区以漫反射雾光、轮廓光和局部冷蓝观测高亮呈现人物面部与战场信息",
+        "look_development": "3D国创都市灵异风格；虚幻5引擎材质；超真实、电影级质感；冷硬都市分部与雾区怪谈气质；空间宏大但始终以顾昀、观测视野、检测仪、雾区、雾兽弱点纹路和临渊分部战场秩序为视觉中心",
+        "palette": "临渊分部与评级大厅以冷白、深灰、金属银、低饱和蓝灰为主；雾区以灰白、铅灰、冷黑为主；顾昀观测视野使用克制的冷蓝/青白线性高亮标记弱点、运动轨迹和结构裂隙；危险、过载和异常雾兽仅用低面积暗红或警示红点缀",
+        "quality_boundaries": [
+          "杜绝廉价网感",
+          "杜绝过度脏乱",
+          "杜绝动作迟钝僵硬"
+        ],
+        "shot_rhythm": "镜头节奏由误判与羞辱、顾昀观测、危机逼近、弱点揭示快速推进至小队行动或集尾反转；每集必须让观众清楚看到顾昀比别人多看见了什么"
+      },
+      "status": "accepted"
+    }
+  },
+  "format": {
+    "aspect_ratio": "16:9",
+    "episode_count": null,
+    "prompt_language": "zh-CN",
+    "target_seconds_per_episode": 100
+  },
+  "language": "zh-CN",
+  "project_id": "SD-986172C3A345",
+  "schema_version": "1.0.0-draft",
+  "title": "雾隐观测者"
+}

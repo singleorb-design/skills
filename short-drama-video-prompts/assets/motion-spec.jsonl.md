@@ -7,7 +7,7 @@
 也在这里声明。
 
 ```jsonl
-{"record_type":"sources","schema_version":"1.0.0","sources":{"shots":{"owner":"short-drama-storyboard","artifact":"剧集/<EP>/storyboard/shots.jsonl","hash":"<sha256>"},"keyframes":{"owner":"short-drama-storyboard","artifact":"剧集/<EP>/storyboard/keyframes.jsonl","hash":"<sha256>"},"screenplay-index":{"owner":"short-drama-write","artifact":"剧集/<EP>/screenplay-index.jsonl","hash":"<sha256>"},"characters":{"owner":"short-drama-assets","artifact":"设定集/characters.jsonl","hash":"<sha256>"},"short-drama":{"owner":"creator","artifact":"short-drama.json","hash":"<sha256>"}}}
+{"record_type":"sources","schema_version":"1.0.0","sources":{"shots":{"owner":"short-drama-storyboard","artifact":"剧集/<EP>/storyboard/shots.jsonl","hash":"<sha256>"},"screenplay-index":{"owner":"short-drama-write","artifact":"剧集/<EP>/screenplay-index.jsonl","hash":"<sha256>"},"characters":{"owner":"short-drama-assets","artifact":"设定集/characters.jsonl","hash":"<sha256>"},"looks":{"owner":"short-drama-assets","artifact":"设定集/looks.jsonl","hash":"<sha256>"},"locations":{"owner":"short-drama-assets","artifact":"设定集/locations.jsonl","hash":"<sha256>"},"location-views":{"owner":"short-drama-assets","artifact":"设定集/location-views.jsonl","hash":"<sha256>"},"props":{"owner":"short-drama-assets","artifact":"设定集/props.jsonl","hash":"<sha256>"},"short-drama":{"owner":"creator","artifact":"short-drama.json","hash":"<sha256>"}}}
 ```
 
 其后每行一个候选运动规格对象。引用写 `src` 加它指向的记录 `record_id` 或字段 `field`；
@@ -22,10 +22,6 @@
   "shot_ref": {
     "src": "shots",
     "record_id": "SHOT-<id>"
-  },
-  "keyframe_ref": {
-    "src": "keyframes",
-    "record_id": "KEY-<id>"
   },
   "production_profile_ref": {
     "src": "short-drama",
@@ -55,28 +51,6 @@
       "access": "comparison_only"
     }
   },
-  "reference_bindings": [
-    {
-      "slot_id": "REF-<stable-slot>",
-      "order": 1,
-      "artifact_ref": {
-        "src": "keyframes",
-        "record_id": "KEY-<id>"
-      },
-      "role": "start_frame",
-      "may_control": [
-        "<本镜 accepted 起始构图与可见状态>"
-      ],
-      "must_not_control": [
-        "<尚未发生的动作/终态/无权威文字>"
-      ],
-      "admission_status": "unverified | creator_described | visually_inspected",
-      "reference_observation_ref": null,
-      "unresolved_risks": [
-        "<没有观察证据时保留的文字/水印/裁切风险>"
-      ]
-    }
-  ],
   "start_anchor": {
     "pose_balance": "<仅运动必需>",
     "gaze": "<目标>",
@@ -167,14 +141,20 @@
     "source_end_hash": "<sha256>",
     "differences": []
   },
-  "reference_frame_economy": {
-    "frame_carries": [
-      "appearance",
-      "composition",
-      "base lighting"
+  "prompt_self_sufficiency": {
+    "scene_terms": [
+      "<地点、时间、光色和视觉基调>"
     ],
-    "repeated_for_motion_only": [
-      "<hand/prop/path 等必要局部>"
+    "character_terms": [
+      "<本镜出现人物和动作相关识别锚点>"
+    ],
+    "shot_terms": [
+      "<镜头编号、景别、机位、构图、运镜、时长>"
+    ],
+    "omitted_internal_terms": [
+      "内部资产 ID",
+      "@道具",
+      "参考图文件名"
     ]
   },
   "creator_overrides": [
@@ -210,7 +190,7 @@
 
 普通记录省略 `performance_arcs[]` 与 `attention_handoffs[]`；存在可见表演变化或注意交接时，按
 [`performance.fragment.json`](performance.fragment.json) 插入完整字段。空镜、道具细节、纯空间
-转场和只有物理动作的镜头不编造 arc。多参考的 `slot_id` 稳定且 `order` 唯一。
+转场和只有物理动作的镜头不编造 arc。
 `reported_end` 只作比较；末镜没有真实下一镜时改用
 `next_start_locator`。附加参考为空时使用空数组；对白说话者与声音方向只有在已接受引用存在时才填写。
 母版、补拍和替代关系保留在同一规格文件内，替代决定由审查结论拥有。具体取舍按

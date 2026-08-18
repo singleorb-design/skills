@@ -38,17 +38,18 @@ const HIDDEN_FILES = new Set([
 
 // Reading order inside one group: what the creator wrote, then what was built
 // from it. Raw directory order otherwise buries the screenplay below the prompts.
-const SECTION_ORDER = ["story", "project", "sources", "cast", "visual", "storyboard", "prompts", "production", "other"];
+const SECTION_ORDER = ["story", "project", "sources", "cast", "visual", "storyboard", "prompts", "external-media", "other"];
 
 const CONTENT_META = {
   sources: { label: "原始资料", description: "故事原稿与参考内容" },
   project: { label: "项目设定", description: "故事方向与导演表达" },
   cast: { label: "人物场景", description: "角色、造型、场景与道具" },
   story: { label: "故事与剧本", description: "分集构思、节拍与台词" },
-  prompts: { label: "生成文案", description: "用于生成图片、关键帧与视频的文案" },
+  prompts: { label: "生成文案", description: "用于图片与视频工具的提示词文案" },
   visual: { label: "画面设计", description: "图片方案与视觉参考" },
-  storyboard: { label: "分镜画面", description: "镜头、关键帧与运动" },
-  production: { label: "制作成果", description: "项目内已有的图片、视频与声音" },
+  storyboard: { label: "分镜画面", description: "镜头、调度与运动" },
+  "external-media": { label: "外部媒体", description: "外部工具生成后放入项目的图片、视频与声音" },
+  production: { label: "外部媒体", description: "外部工具生成后放入项目的图片、视频与声音" },
   other: { label: "其他内容", description: "放在标准目录之外的创作文件" },
 };
 
