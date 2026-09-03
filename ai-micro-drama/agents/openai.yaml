@@ -1,0 +1,4 @@
+interface:
+  display_name: "中文3D微短剧"
+  short_description: "从主题单步制作中文3D微短剧，先做故事板画面，再交付即梦视频Prompt"
+  default_prompt: "使用 $ai-micro-drama 把一个主题做成 2–5 分钟的中文3D微短剧；先创建创意简报，之后我会说推进。"
