@@ -1,185 +1,110 @@
 ---
 name: short-drama-assets
-description: "从短剧剧本拆解并统筹角色/造型、场景/视图、道具/状态、可选的角色声音方向和跨场连续性。用户说‘拆角色/场景/道具’、‘做资产表/角色表/场景表/道具表’、‘判断复用还是新变体’、‘更新造型/道具状态’、‘给角色定声音/音色/绑定参考音频/做配音选角表’，或拿现成剧本直接做视觉资产准备时使用；本 skill 不写资产图提示词，不生成图片或视频，也不合成音频、不调用任何语音服务。"
+description: >-
+  当用户需要从短剧或漫剧剧本拆解角色、造型、地点、视角、道具、状态、出场记录或跨场连续性时
+  使用。触发场景包括拆角色/场景/道具、制作资产表、判断复用或新增变体、更新造型或道具状态、
+  处理剧集资产台账。图片提示词请使用
+  short-drama-image-prompts；剧本语义和台词请使用 short-drama-write；分镜构图、走位和镜头边界
+  请使用 short-drama-storyboard；不生成图片或视频，不调用任何生成服务。
 license: MIT
 ---
 
 # 短剧资产拆解
 
-把剧本文字变成**可追溯、可复用、能接续状态**的生产资产。重点不是数出
-多少人名和名词，而是回答：屏幕上具体需要什么、它与已有资产是不是同一个、
-此刻是哪种造型/视图/状态，以及变化怎样传到下一场和下一集。
+将剧本文字变成可追溯、可复用、可接续状态的生产资产。先保留剧本证据，再判断它是旧资产、
+新变体、新资产还是未决项；不要把人名和名词表误当资产台账。
 
-## 开始前
+## 适用范围
 
-本技能可独立安装和执行。先读取用户明确提供的剧本、既有资产与本任务直接输入；若当前目录
-是 `short-drama` 项目且项目工具可用，可以读取 `status` 并使用其发布生命周期，但缺少 core
-或任何其他技能都不是资产拆解的阻断条件。[阶段契约](references/stage-contract.md) 给出
-本阶段边界、制作形态输入与规则表，无需读取其他技能的文件。
+本 skill 是 Character/Look、Location/View、Prop/State、出现记录与资产连续性 delta 的唯一
+事实 owner。
 
-## Quick Start
+| 用户目标 | 路由 |
+|---|---|
+| 从已接受剧本拆角色、场景、道具、状态或连续性 | 本 skill |
+| 新增、复用、合并或拆分资产身份与变体 | 本 skill |
+| 已接受资产 → 角色图、场景图、道具图或图片 Prompt | `short-drama-image-prompts` |
+| 剧本语义、台词、知情/目标/关系/情绪等故事事实 | `short-drama-write` |
+| 镜头构图、姿态、手位、走位、景别和镜头边界 | `short-drama-storyboard` |
+| 审查 verdict、问题清单或交付判断 | `short-drama-review` |
 
-先复制 `examples/minimal/` 的原生 Character/Look JSONL，再修改为当前资产。发布前运行：
+只产出文本和 JSONL。不得生成图片或视频，调用 provider API，或把下游 Prompt、
+分镜、文件名当作资产真相。
 
-```text
-python3 {技能目录}/scripts/asset_check.py \
-  --characters examples/minimal/characters.jsonl \
-  --looks examples/minimal/looks.jsonl
-python3 {技能目录}/scripts/selftest.py
-```
+## 输入
 
-校验器只检查稳定 ID、引用能否解析到本文件首行 `sources` 声明的快照、创作者接受状态与
-Look → Character 绑定；身份是否可信、差异是否有戏剧依据仍由创作者和 reviewer 判断。
-输入路径不存在于当前目录时，会相对本技能目录解析。
+只读取当前批次的直接输入，不批量加载项目。
 
-## 边界
+- **必需**：已接受的剧本与稳定 block ID/hash，或已有资产设定集与本次场次范围。
+- **项目内可选**：上集 outgoing、创作者补充、参考输入、文字政策，以及 accepted 的
+  `creator_authority.visual_direction` 与 `production_profile`。
+- **独立输入**：用户直接提供的剧本、资产事实和制作约束；没有项目接受记录时，输出保持
+  `proposed` 或 `unresolved`，不得冒充已接受资产。
 
-- 资产事实只来自已接受剧本、已有 设定集、连续性和创作者补充；不擅改剧情。
-- 项目存在时读取 `short-drama.json#/creator_authority/{visual_direction,production_profile}`
-  中状态为 `accepted` 的视觉方向与制作形态；独立运行时使用创作者直接提供的等价约束，未提供
-  就保持 `unset`。形态决定哪些身份锚点在本项目里根本可被表达——以剪影为
-  识别通道的形态与以面部结构为识别通道的形态需要不同的锚点集合；若状态为 `unset`，就向
-  创作者给出选择，不从对话记忆补造。形态可以改变锚点的表达通道与颗粒度，不得反过来改写
-  已接受的身份、地理、持物归属、可读文字政策或故事状态。
-- 只拥有 Character/Look、Location/View、Prop/State、occurrence reconciliation
-  和资产状态 delta。知识/信念/目标/关系/情绪等 story-state 可以在连续性
-  ledger 中被追踪，但只是带 write/develop source pointer 的投影，不是 assets
-  的第二份真相。剧本语义归 `short-drama-write`，镜头手位/走位归
-  `short-drama-storyboard`，图片提示词归 `short-drama-image-prompts`。
-- 可直接接收现成剧本，不强迫补创意开发、故事引擎或集纲。
-- 只产出文本/JSONL；不调用图片、视频、音频模型或 provider API。
-- 创作者可读的产物在项目内跟随 `short-drama.json#/language`，独立运行时跟随用户使用的
-  语言。本阶段不产生送给生成器的
-  提示词正文，与 `#/format/prompt_language` 无关；角色实际说什么语言来自
-  `voice_direction.language`，与两者都无关。
+缺少稳定剧本来源时，不凭行号冒充引用：先交给 `short-drama-write` 建立最小规范化预览与
+block ID/hash。存在歧义称谓、冲突变体或关键状态缺失时，保留 `unresolved` 并展示证据与候选，
+不要靠常识补造。
 
-所有权边界见 [阶段契约](references/stage-contract.md)；只在需要时加载
-下列专项参考，不要一次读完所有文件。
+## 按任务加载资料
 
-## 入口判断
+先读 [阶段契约](references/stage-contract.md)，再按任务读取最少的专项资料。
 
-1. **已有已接受的 `screenplay.md` 与 index**：直接拆解。
-2. **已有资产 设定集，只需补集内出现与状态**：读取旧 ID，先判复用，再提新项。
-3. **只有非 canonical 的中文剧本**：保留原字节到 `输入/`；调用 write owner
-   产生最小规范化预览、语义 diff 和未映射片段。创作者接受前不发布
-   `screenplay.md`，拒绝也不改变原稿。接受后直接回来拆资产，不虚构 development。
-4. **用户只要局部结果**（如“拆本场道具”）：仍执行 occurrence → decision，
-   但只呈现所问范围及它依赖的连续性，不用强迫走完整项目流程。
-
-缺少 index 时，不凭行号冒充稳定来源；先请 write owner 对剧本建立 block ID/hash。
-
-## 每轮的工作单元
-
-一轮处理一个明确的来源场次/块范围。整集请求按来源边界拆成若干轮，每轮：
-
-1. 只读这个范围的直接输入，拆出它的资产事实，跑本地结构检查；
-2. 落盘这个范围，其余范围保持原样；
-3. 报告已覆盖范围、剩余范围、未决 occurrence 和下一个值得做的范围；
-4. 交还控制权，等创作者的下一次请求。
-
-图片提示词、分镜和审查各自是独立的工作单元，由创作者明确请求时开始。
+| 任务 | 必读资料 | 记录形状 |
+|---|---|---|
+| 逐场从剧本提取资产事实 | [出现记录提取](references/occurrence-extraction.md) | [occurrences 示例](assets/occurrences.example.jsonl) |
+| 判断复用、新变体、新资产或未决 | [身份、版本与复用](references/identity-vs-variant.md) | [decisions 示例](assets/decisions.example.jsonl) |
+| 角色与造型 | [人物与造型](references/character-and-look.md) | [Character/Look 示例](assets/character-look.example.jsonl) |
+| 地点与观察视角 | [地点与视图](references/location-and-view.md) | [Location/View 示例](assets/location-view.example.jsonl) |
+| 道具、状态与可读文字 | [道具与状态](references/prop-and-state.md) | [Prop/State 示例](assets/prop-state.example.jsonl) |
+| 跨场、跨集资产变化 | [连续性与变化记录](references/continuity-delta.md) | [continuity 示例](assets/continuity.example.jsonl) |
+| Creator acceptance、项目生命周期与发布 | [项目资产治理](references/project-asset-governance.md) | 当前批次产物 |
+| 结构自检与语义复核 | [资产审查清单](references/asset-review-checklist.md) | 当前批次产物 |
 
 ## 工作流
 
-### 1. 先读事实边界
+1. **定范围**：一轮只处理明确的来源场次或 block 范围；局部请求仍要包含它依赖的连续性。
+2. **提 occurrence**：按 block 记录生产必需的角色、地点、道具及其显式状态；区分出镜、
+   被呈现和仅被提及，不先创建资产。
+3. **做资产决定**：每条 occurrence 只选择 `reuse`、`new_variant`、`new_asset` 或
+   `unresolved`。先确认持续身份，再评估变化是否需下游复用；一瞬的姿态、视线或机位属于分镜。
+4. **写最小设定集与 delta**：身份锚点与临时状态分离。变体写 base、difference、cause 和
+   validity；变化写 before、after、来源、有效范围及受影响 binding。
+5. **展示决定并等待接受**：按复用、新变体、新资产、未决项、连续性 outgoing 的顺序给创作者
+   看证据和影响。抽取完成或校验通过不等于 creator acceptance。
+6. **发布当前批次**：只有被接受的身份和变体才能成为 accepted binding；更新直接依赖项，
+   不重写无关剧本或资产。
 
-读取本集剧本/index、已有 设定集、上集 outgoing、创作者参考与文本政策，以及已接受的
-视觉方向与制作形态。标记哪个版本已被接受。不要把旧 prompt、旧分镜或文件名当成资产真相。
+## 必须保持的规则
 
-### 2. 逐块提 occurrence，暂不创建资产
+- 资产事实只来自已接受剧本、既有设定集、连续性和创作者补充；制作形态只能改变身份锚点
+  的表达通道和颗粒度，不能改写身份、地理、持物归属、文字政策或故事状态。
+- occurrence 保存剧本证据，decision 才拥有资产判定；提案在创作者接受前不得流入图片 Prompt
+  或分镜 binding。
+- 人物的服装、伤污和携带物，地点的时段、天气和光态，道具的持有人、开合、破损、内容物
+  和文字通常是状态或变体，不是新的持续身份。
+- 知情、信念、目标、关系和情绪只可作为带 source pointer 的剧本投影；不得在 assets 中写
+  第二份故事真相。
+- 创作者可读产物使用项目语言，独立运行时使用用户语言。
 
-按 source block 收集出镜或生产必需的角色、地点、道具及其显式状态：造型、伤污、
-所有者、持物手、位置、损坏、内容物、开闭、可读文字、时段、天气、光态和剧情作用。
-每条 occurrence 先保持“剧本怎样写”的颗粒度，再与资产表对齐。
+## 输出与批次交接
 
-- 不猜“她”“那个人”“另一把钥匙”指谁；保留原称谓和证据，状态设为 unresolved。
-- 区分出镜、画外声、屏幕/照片呈现、仅被提及；被提及不等于要做视觉资产。
-- 不把每个名词都建档。只保留影响识别、复用、提示词、镜头或连续性的事实。
-- 未来的 decisions 先用 locator 指位；decision 建立后由它单向引用 occurrence 的
-  exact snapshot。
+| 类别 | 权威产物 |
+|---|---|
+| 跨集设定集 | `设定集/{characters,looks,locations,location-views,props,prop-states}.jsonl` |
+| 单集出现、决定与连续性 | `剧集/<EP>/assets/{occurrences,decisions,continuity}.jsonl` |
 
-方法与反例见 `references/occurrence-extraction.md`，记录形状见
-`assets/occurrences.example.jsonl`。
+每轮完成后报告覆盖范围、剩余范围、未决 occurrence、outgoing 和下一组建议资产。图片提示词、
+分镜、审查和外部媒体生成均是创作者明确发起的独立工作单元。
 
-### 3. 再做身份判断
+## 验收
 
-把 occurrence 与已有 设定集 逐项比对，只给四种提案：
+```text
+python3 {技能目录}/scripts/asset_check.py \
+  --characters <characters.jsonl> \
+  --looks <looks.jsonl>
+python3 {技能目录}/scripts/selftest.py
+```
 
-- `reuse`：持续身份和本次所需变体均已存在；
-- `new_variant`：同一身份，新增 Look/View/State；
-- `new_asset`：持续身份、空间地理或物体功能/形制确实不同；
-- `unresolved`：证据不足或多个候选都成立，等待创作者选择。
-
-先问“同一个东西什么没变”，再问“这次什么变了、为何变、何时有效”。服装、伤势、
-湿污、灯光、道具开合通常不是新身份；相机角度和瞬时姿势通常连新变体都不是。
-不要为了少建记录而合并真正不同的资产。详见
-`references/identity-vs-variant.md` 与 `assets/decisions.example.jsonl`。
-
-### 4. 写最小可识别 设定集
-
-按类别沉淀，身份锚点与临时状态绝不混写：
-
-- Character / Look：`references/character-and-look.md`；例见
-  `assets/character-look.example.jsonl`
-- 声音方向（可选，项目需要跨集保持声音时）：`references/voice-direction.md`；
-  音色载体是参考音频；该文件同时说明 `设定集/voice-casting.md` 怎么渲染。只在处理声音时加载
-- Location / View：`references/location-and-view.md`；例见
-  `assets/location-view.example.jsonl`
-- Prop / State：`references/prop-and-state.md`；例见
-  `assets/prop-state.example.jsonl`
-
-每个新变体记录 base、变化、原因与有效范围。只写能帮助再次认出、复用、提示词
-编写或连续性检查的事实；不堆砌“高级、精致、电影感”等泛化修饰。
-
-### 5. 写变化，不复制整本 设定集
-
-为交接所需的资产状态变化记录 before、after、剧本原因、开始/结束边界和受影响 binding。
-重点检查造型/伤势、持物/所有权、道具状态、地点时段/天气/光态以及跨集 outgoing。
-若为审查需要把知识或关系状态放进 ledger，只保存指向权威字段的引用（`src` 加
-`record_id`、`field`）及必要投影；修订仍路由到 develop/write owner。
-镜头内部姿势、视线、左右手和站位由 storyboard 边界拥有；资产记录只引用，不抢写。
-
-详见 `references/continuity-delta.md` 与 `assets/continuity.example.jsonl`。
-
-### 6. 给创作者看“决定”，而非只给清单
-
-提交接受预览，按以下顺序呈现：
-
-1. 建议复用（为什么是同一个）；
-2. 建议新增变体（没变什么、变了什么、原因与有效期）；
-3. 建议新增身份（区分它的持久证据）；
-4. 未决项（原文证据、候选、每个选择的下游影响）；
-5. 连续性变化与需带入下一集的 outgoing。
-
-创作者可逐项接受、改名、合并、拆分或暂缓。**creator acceptance 是独立事实**：
-抽取完成、结构校验通过、review 通过都不能替代创作者接受。只发布被接受的身份和
-变体；任何 unresolved 都不得编译到图片提示词或分镜 binding。
-若用户要求一次查看全链而中间没有接受回合，可生成待确认的候选预览；不得伪造创作者决定，且不得交付。
-
-### 7. 发布与修订
-
-发布至 `设定集/*.jsonl` 及 `剧集/<EP>/assets/{occurrences,decisions,continuity}.jsonl`。
-项目记录了 `voice_direction` 时，`设定集/voice-casting.md` 由已接受记录重新渲染——
-它是派生文本，手改不会改变任何身份，下一次渲染就会被覆盖。参考音频本身留在 `输入/`。
-每个文件在首行 `sources` 里声明一次它引用到的上游快照，引用本身写 `src` 加稳定 ID/field，
-形状见[阶段契约](references/stage-contract.md#跨产物引用)。资产修改后只列出直接读取该
-ID/variant 的提示词、镜头和 review，由相应 owner 按需刷新；不要重写无关资产或 screenplay。
-
-## 规则分类与阻断
-
-- `structural_invariant`：occurrence 必有已声明的来源快照与 block ID；decision 必属四类；
-  variant 有 base/cause/validity；binding 必须解析到已接受 ID。可机械阻断。
-- `reviewed_invariant`：不可猜含混指代；不可把临时状态混入身份；delta 的剧情原因
-  必须由证据支持。reviewer 引用证据判定，owner 负责修改。
-- `craft_default`：身份不变时优先复用/变体；只跟踪下游有用事实。创作者可说明覆盖。
-- `taste_option`：群演建为个体还是群组、同址空间拆分颗粒度、蒙太奇式跳变方式，
-  由制作策略选择，不单独阻断。
-
-## 完成条件
-
-完成当前有界范围前使用 `references/asset-review-checklist.md`：来源和引用可解析；每个
-occurrence 有明确 decision；未决项保持未决；身份/变体边界可信；连续性能够从
-incoming 走到 outgoing；创作者已经接受本次变更。本 skill 只修订自己拥有的资产事实；
-需要 delivery verdict 时另行请求 `short-drama-review`，不得从这里自动启动。
-
-本技能只记录声音身份、参考音频说明和录音表所需事实；不调用语音服务，也不负责外部音频合成执行。
+结构检查覆盖稳定 ID、来源快照解析、creator acceptance 和 Look → Character 绑定。语义质量、
+身份/变体边界与连续性原因按 [资产审查清单](references/asset-review-checklist.md) 以证据复核；
+需要 verdict 时单独路由给 `short-drama-review`。

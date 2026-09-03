@@ -37,7 +37,7 @@ if sys.version_info < MINIMUM_PYTHON:
 PROJECT_FILE = "short-drama.json"
 STATE_FILE = Path(".short-drama/state.json")
 STATE_SCHEMA = "2.0"
-DEFAULT_PROMPT_LANGUAGE = "en"
+PROMPT_LANGUAGE = "zh-CN"
 LANGUAGE_TAG_RE = re.compile(r"[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*")
 DELIVERY_SUFFIXES = {".md", ".json", ".jsonl"}
 EPISODE_ID_RE = re.compile(r"EP(?:[0-9]{3}|[1-9][0-9]{3,})")
@@ -100,6 +100,7 @@ PROTECTED_PUBLISH_ROOTS = {
 
 AUTHORITY_ROOT_TOKEN = "creator_authority"
 EPISODE_LENGTH_POINTER = "/format/target_seconds_per_episode"
+FIXED_ASPECT_RATIO = "16:9"
 
 class ProjectConflictError(RuntimeError):
     """A file changed while a guarded operation was in progress."""
@@ -182,15 +183,9 @@ def normalize_language_tag(value: str, *, field: str) -> str:
 
 
 def project_languages(project: Mapping[str, Any]) -> dict[str, str]:
-    format_block = project.get("format")
-    prompt_language = (
-        format_block.get("prompt_language")
-        if isinstance(format_block, Mapping)
-        else None
-    )
     return {
         "language": str(project.get("language") or "zh-CN"),
-        "prompt_language": str(prompt_language or DEFAULT_PROMPT_LANGUAGE),
+        "prompt_language": PROMPT_LANGUAGE,
     }
 
 
@@ -199,12 +194,9 @@ def initialize_project(
     *,
     title: str,
     language: str,
-    aspect_ratio: str,
-    prompt_language: str = DEFAULT_PROMPT_LANGUAGE,
     suite_root: Path | None = None,
 ) -> dict[str, Any]:
     language = normalize_language_tag(language, field="language")
-    prompt_language = normalize_language_tag(prompt_language, field="prompt_language")
     root = path.expanduser().resolve()
     project_path = root / PROJECT_FILE
     if project_path.exists():
@@ -226,8 +218,8 @@ def initialize_project(
             "created_at": utc_now(),
         }
     )
-    project["format"]["aspect_ratio"] = aspect_ratio
-    project["format"]["prompt_language"] = prompt_language
+    project["format"]["aspect_ratio"] = FIXED_ASPECT_RATIO
+    project["format"]["prompt_language"] = PROMPT_LANGUAGE
     state = {
         "schema_version": STATE_SCHEMA,
         "project_id": project["project_id"],
@@ -1760,8 +1752,6 @@ def build_parser() -> argparse.ArgumentParser:
     init.add_argument("path")
     init.add_argument("--title", required=True)
     init.add_argument("--language", default="zh-CN")
-    init.add_argument("--prompt-language", default=DEFAULT_PROMPT_LANGUAGE)
-    init.add_argument("--aspect-ratio", default="9:16")
 
     status = commands.add_parser("status", help="Print a creator-safe project summary.")
     status.add_argument("path", nargs="?", default=".")
@@ -1836,8 +1826,6 @@ def main(argv: list[str] | None = None) -> int:
                 Path(args.path),
                 title=args.title,
                 language=args.language,
-                prompt_language=args.prompt_language,
-                aspect_ratio=args.aspect_ratio,
             )
         elif args.command == "status":
             result = project_status(Path(args.path))

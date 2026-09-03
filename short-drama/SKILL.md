@@ -1,6 +1,6 @@
 ---
 name: short-drama
-description: 基于文件系统初始化、继续和交付短剧或漫剧项目，并提供面向创作者的本地 Dashboard；也负责项目级制作形态、视觉方向和 Look Development 路由。用户提出“创建/继续短剧项目”“看进度/下一步”“做 Look Development”“打开 dashboard/短剧创作台”“导出制作资料”，或任务跨多个环节而需要判断负责技能时使用；明确的写作、资产、提示词、分镜或审查请求由对应子 skill 直接处理。
+description: 基于文件系统初始化、继续和交付短剧或漫剧项目，也负责项目级制作形态、视觉方向和 Look Development 路由。用户提出“创建/继续短剧项目”“看进度/下一步”“做 Look Development”“导出制作资料”，或任务跨多个环节而需要判断负责技能时使用；明确的写作、资产、提示词、分镜或审查请求由对应子 skill 直接处理。
 license: MIT
 ---
 
@@ -12,8 +12,6 @@ license: MIT
 
 本 skill 只负责短剧/漫剧项目生命周期和阶段路由。
 
-- 用户任务跨越小说、短剧、图片 Prompt、视频 Prompt、场景布局、审查或生产多个大类且尚未明确项目形态时，先使用 `creative-production` 判断入口。
-- 用户只是想写网文、拆网文、扫榜或去 AI 味，不进入短剧/漫剧项目时，交给 `story` 系列。
 - 用户只要把单章小说轻量改成一集短剧剧本，且不需要项目状态、资产、分镜和交付链，可以交给 `novel-adaptation`。
 - 用户已进入短剧/漫剧项目，或需要多集、资产、分镜、提示词和审查时，继续使用本 skill 和 `short-drama-*` 系列。本仓库不负责执行媒体生成。
 
@@ -26,8 +24,8 @@ python3 {技能目录}/scripts/selftest.py
 python3 {技能目录}/scripts/project_tool.py init ./my-drama --title "示例短剧"
 ```
 
-创作者可读内容使用 `short-drama.json#/language`；交给图片或视频生成器的提示词正文使用
-`#/format/prompt_language`。两者互不推断，详见
+创作者可读内容使用 `short-drama.json#/language`；交给图片或视频生成器的提示词正文固定使用
+中文（`zh-CN`），不提供语言选择。详见
 [contract-and-ownership.md](references/contract-and-ownership.md#输出语言契约)。
 
 ## 每次请求的起点
@@ -67,7 +65,6 @@ Agent 可以阅读输入后提出推荐值，但在运行 `accept` 或 `set-auth
 | 写主题曲/配乐意图或校验时间线音乐规格 | `$short-drama-video-prompts`，歌词必须由创作者提供并接受 |
 | 定制作形态、视觉方向或 Look Development 路径 | `$short-drama` |
 | 校验、审稿或发修订请求 | `$short-drama-review` |
-| 打开创作台、看内容和进度 | `$short-drama dashboard` |
 
 用户的明确意图优先。当前推荐采用 script-first 主流程：已有单集原文、章节、剧本或用户直接要
 推进制作时，优先进入 `$short-drama-write`，随后走“资产与图片提示词”、视频提示词和审查/交付。
@@ -94,33 +91,13 @@ Reviewer 给出证据和修改请求，内容仍由原 owner 修改。
 
 没有项目且用户要初始化时：
 
-1. 确定标题、项目语言、提示词语言、画幅和路径；集数或时长未知就留空。
+1. 确定标题、项目语言、提示词语言和路径；画幅固定为横向 `16:9`，不询问也不提供其他选项；集数或时长未知就留空。
 2. 运行 `init` 建立最小目录和空状态，不覆盖现有文件。
 3. 将制作形态与视觉方向保持为 `unset`，告诉创作者下一个最有用的选择。
 4. 创作者明确确认具体形态、方向、播放面或集长目标后，把这条决定发布并接受为一条创作者
    决策记录，再用 `set-authority` 写回 `short-drama.json`，让下游读到已 `accepted` 的值。
 
 初始化不自动生成故事、剧本或资产设定。
-
-## 本地 Dashboard
-
-Dashboard 是项目内容的轻量展示与有限文本编辑层，核心能力仍在各 skill 中。当用户调用
-`$short-drama dashboard` 时：
-
-1. 项目存在时读取 `status`；浏览普通目录时直接使用该目录。
-2. 项目内启动时用项目根作为 workspace；否则使用用户给出的容器目录或当前目录。
-3. 从本技能安装目录运行：
-
-   ```text
-   python3 <short-drama-skill-dir>/scripts/dashboard_server.py --workspace <workspace> --port 0 --open
-   ```
-
-4. 回报脚本打印的完整回环地址与停止方式，并保持进程运行。
-
-Dashboard 只读取 workspace 内的文件；密钥、生产 adapter 与工作流编排都在它之外。它按项目
-和剧集展示正文、结构化卡片以及已有图片/音频/视频；保存只表示保存文件，不代表创作者确认。
-每次启动使用独立本机会话，项目 API 只接受该会话。参数与安全边界见
-[lifecycle-commands.md](references/lifecycle-commands.md#dashboard-启动)。
 
 ## 项目命令
 

@@ -94,13 +94,3 @@ Look Development 选择或集长目标，agent 在接受前必须先展示具体
 
 `verify` 重新计算交付文件校验和，并报告缺失、篡改或未登记新增文件。校验和只服务于准确交付，
 不参与创作状态或依赖传播。
-
-## Dashboard 启动
-
-```text
-python3 <core>/scripts/dashboard_server.py --workspace <workspace> --port 0 --open
-```
-
-`--host` 只接受回环主机。服务拒绝符号链接和路径越界，使用每次启动独立的本机会话。
-Dashboard 是展示与有限文本编辑层，不承担生成、接受、复核或打包编排。保存使用当前文件版本
-做冲突检查；项目文件已被其他工具修改时返回冲突，不覆盖新内容。

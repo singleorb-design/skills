@@ -1,8 +1,8 @@
 # `image-prompt-specs.jsonl` 填写模板
 
-首行是 `sources` 声明记录，之后每行一个候选规格对象，用于接受前预览；示例值不是默认答案。删除不适用字段，不要添加
-媒体任务、供应商或接口字段。上游引用默认绑定准确的已接受快照；只有与本对象同次发布的目标才写
-`authority:candidate`。对象接受状态由事务生命周期记录，不能靠改状态字样伪造。
+首行是 `sources` 声明记录，之后每行一个候选或已接受规格对象；示例值不是默认答案。删除不适用字段，
+不要添加媒体任务、供应商或接口字段。`accepted` 规格只能绑定已接受的上游资产快照；上游仍为候选时，
+本条也只能是 `candidate`。对象接受状态由事务生命周期记录，不能靠改状态字样伪造。
 
 ## 首行：`sources` 声明
 
@@ -61,7 +61,8 @@
     "variant_ref": {
       "src": "<variant-owner>",
       "record_id": "LOOK/VIEW/PSTATE-<id>"
-    }
+    },
+    "source_lifecycle": "candidate | accepted"
   },
   "source_refs": [
     {
@@ -148,6 +149,24 @@
     },
     "mapping_rationale": "<为何本次呈现保持 source policy>"
   },
+  "production_context": {
+    "mode": "3d_animation",
+    "profile_ref": {
+      "src": "<production-profile>",
+      "record_id": "<accepted-profile-record>"
+    }
+  },
+  "layout_contract": {
+    "mode": "scene_design_sheet | single_view",
+    "reuse_reason": "<为什么需要多视角空间基准或单视角空镜>",
+    "panels": {
+      "C1": "<主视觉>",
+      "C2": "<侧面空间>",
+      "C3": "<材质细节>",
+      "C4": "<功能区域>",
+      "layout": "<高位三分之四空间布局>"
+    }
+  },
   "constraints": [
     "<必须出现/保持>"
   ],
@@ -176,7 +195,7 @@
       "rationale": "<原因>"
     }
   ],
-  "generic_prompt": "<从本规格渲染的可复制通用提示词>",
+  "generic_prompt": "<从本规格渲染的可复制中文通用提示词，不含英文单词>",
   "derivation": {
     "input_hashes": [
       "<sha256>"
@@ -189,7 +208,11 @@
 ```
 
 
-复制后按 `purpose` 删除不适用字段和悬空引用，`sources` 只保留仍被引用的键。Look Development 不使用本超集模板，改读
+复制后按 `purpose` 删除不适用字段和悬空引用：`production_context` 只用于 3D 人物生产设定板；
+`layout_contract` 只用于 `location_plate`，且 `scene_design_sheet` 必须有 C1/C2/C3/C4/layout 五块。
+`text_handling.source_mode` 与 `render_treatment.mode` 的合法组合为：`exact_readable→readable|postproduction`、
+`graphic_only→symbolic`、`no_readable_text→blank|symbolic`、`pending_creator_text→postproduction`；后期加字必须注明
+预留承载区。`sources` 只保留仍被引用的键。Look Development 不使用本超集模板，改读
 [`lookdev-frame-spec.jsonl.md`](lookdev-frame-spec.jsonl.md)，避免普通人物、地点和道具规格加载
 风格帧专属字段。
 每条参考只声明一个用途，多参考的 `slot_id` 稳定且 `order` 显式。类型取舍、文字政策与

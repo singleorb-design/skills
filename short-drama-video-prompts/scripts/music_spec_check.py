@@ -113,6 +113,7 @@ def resolve_ref(
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 HASH_RE = re.compile(r"[0-9a-f]{64}")
+PROMPT_ENGLISH_WORD_RE = re.compile(r"[A-Za-z]{3,}")
 VENDOR_FIELDS = {
     "provider",
     "model",
@@ -291,7 +292,9 @@ def validate_records(records: list[dict[str, Any]]) -> dict[str, Any]:
             _validate_ref(ref, f"{label}.source_refs[{ref_index}]", sources)
 
         _text(record.get("narrative_function"), f"{label}.narrative_function")
-        _text(record.get("prompt"), f"{label}.prompt", maximum=2_000)
+        prompt = _text(record.get("prompt"), f"{label}.prompt", maximum=2_000)
+        if PROMPT_ENGLISH_WORD_RE.search(prompt):
+            raise ValidationError(f"{label}.prompt must use Chinese only")
         mode = record.get("mode")
         if mode not in {"instrumental", "song"}:
             raise ValidationError(f"{label}.mode must be instrumental or song")

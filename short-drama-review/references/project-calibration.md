@@ -11,13 +11,13 @@
 
 两种记录都要绑定被观察媒体 hash、观察方法、准确文本 refs、观察区域/时间段、限制与观察者。
 `generated_result` 还要绑定 `prompt_or_spec_refs`、每个稳定 `slot_id/order`、production profile
-与 `valid_only_for`。模板见核心的生产观察记录；审查只读取项目提供的记录，不在公开运行时找数据。
+与 `valid_only_for`。模板见核心的外部结果观察记录；审查只读取项目提供的记录，不在公开运行时找数据。
 `evidence_state: active` 只表示这份有界观察仍可作为证据使用，不表示内容被接受或质量通过；
 证据被撤回、媒体 hash 不再匹配或来源无法复核时，不沿用该记录做校准，而是保留历史并另记失效原因。
 不要给观察套用创作产物的 `candidate/accepted` 状态。
-实际项目记录建议放在受保护的 `输入/production-observations.jsonl`（legacy 项目为
-`inputs/production-observations.jsonl`），由创作者或获授权观察者提供；它不属于任何 skill 的
-可发布产物，也不进入文本交付包。公共 `assets/production-observation.example.jsonl` 只是空白示例。
+实际项目记录建议放在受保护的 `输入/external-result-observations.jsonl`（legacy 项目为
+`inputs/external-result-observations.jsonl`），由创作者或获授权观察者提供；它不属于任何 skill 的
+可发布产物，也不进入文本交付包。公共 `assets/external-result-observation.example.jsonl` 只是空白示例。
 
 ## 选择有内容代表性的试跑
 

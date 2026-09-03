@@ -121,7 +121,7 @@ python3 short-drama/scripts/project_tool.py init ./my-comic-drama --title "项�
 先把作品方向说清楚，避免后面角色、画风、镜头和视频提示词互相打架：
 
 ```text
-用 short-drama，基于这个项目，帮我确定漫剧制作方向：竖屏、AI 漫剧、中文对白、主要用于短视频平台。先给我需要确认的制作形态、视觉方向和 Look Development 路径。
+用 short-drama，基于这个项目，帮我确定漫剧制作方向：横向 16:9、AI 漫剧、中文对白、主要用于视频平台。先给我需要确认的制作形态、视觉方向和 Look Development 路径。
 ```
 
 这一阶段通常只做选择和记录，不急着生成图。需要定角色风格、场景质感或样片方向时，进入 `short-drama-image-prompts`，由它把视觉方向投影成项目内可追溯的图片规格。
@@ -132,7 +132,7 @@ python3 short-drama/scripts/project_tool.py init ./my-comic-drama --title "项�
 
 ```text
 项目路径：./my-comic-drama
-用 short-drama-novel-analyze，读取 ./source/novel.txt，建立章节索引，先做改编价值快评，判断这本书适不适合改成竖屏 AI 漫剧。
+用 short-drama-novel-analyze，读取 ./source/novel.txt，建立章节索引，先做改编价值快评，判断这本书适不适合改成横向 16:9 AI 漫剧。
 ```
 
 如果快评通过，可以继续全量拆解；但默认不再要求立刻进入 `short-drama-develop`。需要系列规划、分集地图或多集整稿索引时，再明确调用 `short-drama-develop`。
@@ -368,7 +368,7 @@ short-drama-image-prompts/
 
 | Skill | 用途 |
 | --- | --- |
-| `short-drama` | 项目初始化、继续、状态、交付、本地 Dashboard、Look Development 路由 |
+| `short-drama` | 项目初始化、继续、状态、交付与 Look Development 路由 |
 | `short-drama-novel-analyze` | 长篇小说或连载网文的章节索引、改编价值快评、剧情单元与分集候选 |
 | `short-drama-develop` | 可选分支。仅在明确需要系列开发、故事引擎、创作简报、分集地图、多集整稿索引或改编方案时使用；当前不作为默认主流程 |
 | `short-drama-write` | 单集短剧/漫剧剧本创作、修订、规范化和录音表相关文本 |
@@ -381,7 +381,7 @@ short-drama-image-prompts/
 
 | Skill | 用途 |
 | --- | --- |
-| `story` | 网文唯一入口。内部负责长篇/短篇写作、扫榜、拆文、导入、去 AI 味、审查、封面、环境部署和 Dashboard。 |
+| `story` | 网文唯一入口。内部负责长篇/短篇写作、扫榜、拆文、导入、去 AI 味、审查、封面和环境部署。 |
 
 ### 图像、视频和专项影视规则
 

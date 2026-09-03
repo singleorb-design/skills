@@ -108,6 +108,7 @@ def resolve_ref(
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 HASH_RE = re.compile(r"[0-9a-f]{64}")
+PROMPT_ENGLISH_WORD_RE = re.compile(r"[A-Za-z]{3,}")
 PURPOSES = {
     "character_sheet",
     "location_plate",
@@ -127,6 +128,18 @@ CHARACTER_SHEET_REQUIRED_PROMPT_TERMS = {
     "材质细节": ("材质细节", "材质展示", "PBR", "材质"),
     "色彩参考": ("色彩参考", "颜色参考", "色板"),
 }
+THREE_D_CHARACTER_BOUNDARY_TERMS = {
+    "虚构数字角色": ("虚构数字角色", "虚构3D角色", "虚构 3D 角色"),
+    "非真人照片": ("非真人照片", "非真人"),
+    "3D动画制作边界": ("3D CG 动画", "3D动画", "三维动画"),
+}
+TEXT_TREATMENTS_BY_SOURCE_MODE = {
+    "exact_readable": {"readable", "postproduction"},
+    "graphic_only": {"symbolic"},
+    "no_readable_text": {"blank", "symbolic"},
+    "pending_creator_text": {"postproduction"},
+}
+LAYOUT_MODES = {"scene_design_sheet", "single_view"}
 VENDOR_FIELDS = {
     "authorization",
     "credential",
@@ -278,6 +291,8 @@ def validate_asset_spec(
         raise ValidationError(f"{label}: asset_binding must be an object")
     validate_ref(binding.get("identity_ref"), sources, f"{label}.asset_binding.identity_ref")
     validate_ref(binding.get("variant_ref"), sources, f"{label}.asset_binding.variant_ref")
+    if record.get("status") == "accepted" and binding.get("source_lifecycle") == "candidate":
+        raise ValidationError(f"{label}: accepted spec cannot bind candidate upstream assets")
     for index, ref in enumerate(nonempty_list(record, "source_refs", label), 1):
         validate_ref(ref, sources, f"{label}.source_refs[{index}]")
     nonempty_list(record, "identity_or_form_anchors", label)
@@ -292,7 +307,9 @@ def validate_asset_spec(
         text(edit, "continuity_impact", f"{label}.edit")
 
     handling = record.get("text_handling")
-    if isinstance(handling, dict):
+    if handling is not None:
+        if not isinstance(handling, dict):
+            raise ValidationError(f"{label}: text_handling must be an object")
         if "source_policy_ref" in handling:
             validate_ref(
                 handling.get("source_policy_ref"),
@@ -302,11 +319,23 @@ def validate_asset_spec(
         treatment = handling.get("render_treatment")
         if not isinstance(treatment, dict):
             raise ValidationError(f"{label}: text_handling.render_treatment is required")
-        if handling.get("source_mode") == "exact_readable" and treatment.get("mode") == "readable":
+        source_mode = handling.get("source_mode")
+        treatment_mode = treatment.get("mode")
+        if source_mode not in TEXT_TREATMENTS_BY_SOURCE_MODE:
+            raise ValidationError(f"{label}: invalid text_handling.source_mode")
+        if treatment_mode not in TEXT_TREATMENTS_BY_SOURCE_MODE[source_mode]:
+            if source_mode == "graphic_only":
+                raise ValidationError(f"{label}: graphic_only source text must use symbolic treatment")
+            raise ValidationError(
+                f"{label}: {source_mode} source text cannot use {treatment_mode!r} treatment"
+            )
+        if source_mode == "exact_readable" and treatment_mode == "readable":
             text(treatment, "exact_text", f"{label}.text_handling.render_treatment")
             negatives = " ".join(str(item).casefold() for item in record.get("negative_constraints", []))
             if "no text" in negatives or "无文字" in negatives:
                 raise ValidationError(f"{label}: readable text conflicts with a no-text constraint")
+        if treatment_mode == "postproduction":
+            text(treatment, "layout_or_reserved_area", f"{label}.text_handling.render_treatment")
 
     if record["purpose"] == "character_sheet":
         prompt = text(record, "generic_prompt", label)
@@ -320,6 +349,36 @@ def validate_asset_spec(
                 f"{label}: character_sheet generic_prompt missing required production-sheet terms: "
                 + ", ".join(missing)
             )
+        production = record.get("production_context")
+        if production is not None:
+            if not isinstance(production, dict):
+                raise ValidationError(f"{label}: production_context must be an object")
+            if production.get("mode") == "3d_animation":
+                validate_ref(production.get("profile_ref"), sources, f"{label}.production_context.profile_ref")
+                missing_boundary = [
+                    name
+                    for name, terms in THREE_D_CHARACTER_BOUNDARY_TERMS.items()
+                    if not any(term in prompt for term in terms)
+                ]
+                if missing_boundary:
+                    raise ValidationError(
+                        f"{label}: 3d_animation character_sheet missing digital-character boundary terms: "
+                        + ", ".join(missing_boundary)
+                    )
+
+    if record["purpose"] == "location_plate":
+        layout = record.get("layout_contract")
+        if not isinstance(layout, dict):
+            raise ValidationError(f"{label}: location_plate requires layout_contract")
+        mode = layout.get("mode")
+        if mode not in LAYOUT_MODES:
+            raise ValidationError(f"{label}: invalid layout_contract.mode")
+        text(layout, "reuse_reason", f"{label}.layout_contract")
+        if mode == "scene_design_sheet":
+            panels = layout.get("panels")
+            required_panels = {"C1", "C2", "C3", "C4", "layout"}
+            if not isinstance(panels, dict) or not required_panels.issubset(panels):
+                raise ValidationError(f"{label}: scene_design_sheet requires C1/C2/C3/C4/layout panels")
 
 
 def validate_lookdev_spec(
@@ -366,6 +425,8 @@ def validate_records(
         prompt = text(record, "generic_prompt", label)
         if HASH_RE.search(prompt) or "<sha256>" in prompt:
             raise ValidationError(f"{label}: generic_prompt leaks internal hashes")
+        if PROMPT_ENGLISH_WORD_RE.search(prompt):
+            raise ValidationError(f"{label}: generic_prompt must use Chinese only")
         validate_reference_bindings(record, sources, label)
         if purpose == "lookdev_frame":
             validate_lookdev_spec(record, sources, label)

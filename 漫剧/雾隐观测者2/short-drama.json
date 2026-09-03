@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-08-19T10:45:42.881318Z",
+  "creator_authority": {
+    "constraints": [],
+    "decisions_artifact": "创作者决策/",
+    "delivery_surface": {
+      "aspect": null,
+      "overlay_regions": [],
+      "source_ref": null,
+      "status": "unset"
+    },
+    "production_profile": {
+      "choices": {
+        "production_type": "ai_manhua",
+        "style": "3D_guochuang"
+      },
+      "status": "accepted"
+    },
+    "visual_direction": {
+      "choices": {
+        "color_palette": "blue_gray_with_gold_highlights",
+        "look_development": "urban_supernatural_dark"
+      },
+      "status": "accepted"
+    }
+  },
+  "format": {
+    "aspect_ratio": "16:9",
+    "episode_count": null,
+    "prompt_language": "en",
+    "target_seconds_per_episode": 75
+  },
+  "language": "zh-CN",
+  "project_id": "SD-BCAA738C5F83",
+  "schema_version": "1.0.0-draft",
+  "title": "雾隐观测者"
+}

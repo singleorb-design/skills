@@ -64,6 +64,10 @@ def main() -> int:
     invalid_scope[1]["scope"]["end_seconds"] = 0
     fail(invalid_scope, "0 <= start < end")
 
+    english_prompt = [header, copy.deepcopy(spec)]
+    english_prompt[1]["prompt"] = "restrained urban drama score"
+    fail(english_prompt, "prompt must use Chinese only")
+
     unsupported = [header, copy.deepcopy(spec)]
     unsupported[1]["token"] = "not provider-neutral"
     fail(unsupported, "unsupported fields")
@@ -72,7 +76,7 @@ def main() -> int:
     stale_source[0]["sources"]["screenplay"]["hash"] = "not-a-sha256"
     fail(stale_source, "lowercase sha256")
 
-    print("10 self-tests passed")
+    print("11 self-tests passed")
     return 0
 
 

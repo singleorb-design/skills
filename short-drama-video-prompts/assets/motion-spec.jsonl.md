@@ -164,7 +164,7 @@
       "rationale": "<理由>"
     }
   ],
-  "generic_prompt": "<从本规格渲染的可复制通用视频提示词>",
+  "generic_prompt": "<从本规格渲染的可复制中文视频提示词，不含英文单词>",
   "derivation": {
     "recipe_version": "<version>",
     "input_hashes": [

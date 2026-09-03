@@ -25,7 +25,7 @@ accepted shot. A keyframe is not a compressed video prompt.
 
 1. **Purpose:** what the audience must notice now.
 2. **Focal subject:** exact asset and variant IDs.
-3. **Frame:** shot size, angle, lens intent, aspect-aware composition.
+3. **Frame:** shot size, angle, lens intent, and fixed 16:9 composition.
 4. **Geography:** Location/View, fixed anchors, foreground/background zones.
 5. **Boundary projection:** exact start position, body facing, pose, gaze, hands,
    held props. Give body facing for every person — it fixes which screen side they

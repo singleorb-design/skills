@@ -1,0 +1,153 @@
+{
+  "episode_id": "EP001",
+  "contract_authority": {
+    "mode": "write_standalone",
+    "source_ref": "输入/第001章_观测系评估无效.md"
+  },
+  "owned_contract": {
+    "incoming_state": {
+      "knowledge": [
+        "顾昀是刚觉醒的观测系异能者",
+        "临渊分部用检测仪评级新人，只看破坏力输出",
+        "顾昀知道自己能看见别人看不见的结构弱点"
+      ],
+      "power": [
+        "观测能力：能看穿结构弱点、能量回路、愈合速度和生物动向",
+        "无直接战斗输出能力"
+      ],
+      "relationship": [
+        "与评级官沈疏樾无交集",
+        "与陆铮为同期新人，但陆铮是世家出身"
+      ],
+      "physical": [
+        "身体健康，无伤势"
+      ],
+      "active_action": [
+        "排队等待评级"
+      ]
+    },
+    "active_pressure": "评级决定命运——等级决定分派去向，但检测仪无法测量观测系能力",
+    "objective": {
+      "character": "顾昀",
+      "desired_change": "希望通过评级进入战斗编队，证明自己觉醒的价值",
+      "why_now": "今天是临渊分部一年一度的新人评级日，检测仪决定一切"
+    },
+    "opposition": {
+      "actor_or_constraint": "检测仪只测破坏力 + 体系只认可可量化战力",
+      "goal": "把无法量化的异能排除在战斗体系之外",
+      "leverage": "评级体系是铁律，沈疏樾严格执行"
+    },
+    "causal_escalation": [
+      {
+        "because_of": "顾昀的观测系能力无法被检测仪量化",
+        "choice": "三次评估无效后，顾昀没有争辩，接受了结果",
+        "countermove": "沈疏樾判定为'暂无战力价值'，分派后勤评级组",
+        "state_change": "顾昀从'觉醒新人'变成'后勤废物'",
+        "next_pressure": "被陆铮当众羞辱，但顾昀看到了雾兽的致命弱点——没人会让他试"
+      }
+    ],
+    "turn": {
+      "trigger": "顾昀在下台前看到雾兽颈侧甲壳接缝——那是他能力看到的致命点，但他没有说出来",
+      "old_plan_that_stops_working": "指望体系公平评价自己的价值",
+      "new_direction": "顾昀接受被贬后勤的事实，但内心知道'测不出的不代表不存在'"
+    },
+    "local_dramatic_result": {
+      "goal_outcome": "failure",
+      "state_change": "顾昀从期待评级的新人变成了被贬后勤的'废物'",
+      "cost_paid": "尊严被当众羞辱，被体系否定"
+    },
+    "promised_payoff": "顾昀看到了雾兽的致命弱点，但没人知道他看到了什么——这为后续他证明自己的能力埋下伏笔",
+    "character_progression": [
+      {
+        "character_id": "顾昀",
+        "strategy_before": "安静排队，等待评级，相信体系会给出公正评价",
+        "pressure_test": "三次评估无效，被当众宣布'暂无战力价值'",
+        "choice_or_retreat": "选择不争辩，默默接受结果，但内心保留判断",
+        "visible_strategy_after": "抚平分派单，放进口袋，走向后勤组"
+      }
+    ],
+    "information_release": [
+      {
+        "fact_id": "顾昀的观测能力",
+        "audience_before": "unknown",
+        "character_permissions_before": {
+          "顾昀": "known",
+          "沈疏樾": "unknown",
+          "陆铮": "unknown"
+        },
+        "visible_carrier": "检测仪三次显示'评估无效'，沈疏樾宣布观测系",
+        "supported_claim": "顾昀的异能无法被检测仪量化",
+        "unresolved_inference": "观测系到底有什么价值？检测仪为什么测不出？",
+        "audience_after": "suspected",
+        "character_permissions_after": {
+          "顾昀": "known",
+          "沈疏樾": "known（知道他是观测系，但不知道具体能力）",
+          "陆铮": "known（只知道他是'废物'）"
+        }
+      },
+      {
+        "fact_id": "雾兽的弱点位置",
+        "audience_before": "unknown",
+        "character_permissions_before": {},
+        "visible_carrier": "顾昀的观测能力视角展示——金色裂纹纹路在雾兽颈侧浮现",
+        "supported_claim": "顾昀能看到别人看不见的弱点",
+        "unresolved_inference": "这个能力到底有多强？",
+        "audience_after": "known（观众知道顾昀看到了）",
+        "character_permissions_after": {
+          "顾昀": "known",
+          "沈疏樾": "unknown",
+          "陆铮": "unknown"
+        }
+      }
+    ],
+    "rhythm_plan": {
+      "external_pressure": "high — 评级决定命运，被当场否定",
+      "emotional_load": "high — 被羞辱、被否定、被贬低",
+      "relationship_to_previous": "start — 第1集",
+      "landing_space": "顾昀独自走向后勤组，但内心保留着'测不出的不代表不存在'的信念"
+    },
+    "outgoing_pressure": {
+      "decision_danger_or_question_already_in_motion": "顾昀被分派到后勤评级组，但早已看到雾兽致命弱点却无人知晓",
+      "caused_by_this_episode": "顾昀的能力被体系否定，但他保留了证明自己的可能性"
+    },
+    "handoff_state": {
+      "knowledge": [
+        "顾昀知道自己的观测能力比检测仪展现的更有价值",
+        "顾昀知道雾兽的致命弱点在哪"
+      ],
+      "power": [
+        "观测能力仍然存在，未被检测仪认可"
+      ],
+      "relationship": [
+        "顾昀与沈疏樾——上下级关系（被评价与被判定）",
+        "顾昀与陆铮——被羞辱者与羞辱者"
+      ],
+      "physical": [
+        "无变化"
+      ],
+      "active_action": [
+        "顾昀正走向后勤评级组报到"
+      ]
+    },
+    "setup_refs": [],
+    "payoff_refs": []
+  },
+  "execution_plan": {
+    "viewpoint_and_audience_alignment": "观众跟随顾昀的视角，知道他的能力但看到他被体系否定，产生强烈的'被低估'共情",
+    "opening_action_carrier": "评级大厅全景，扫描环矗立中央，新人排队",
+    "scene_jobs": [
+      "SC001: 评级大厅全景——展示环境、检测仪、沈疏樾、新人排队",
+      "SC002: 苏晚晴和陆铮的评级——展示体系如何运作，建立对比",
+      "SC003: 顾昀评级——三次评估无效，被判定为后勤组",
+      "SC004: 陆铮打雾兽 + 顾昀离开——观测能力展示，走出大门"
+    ],
+    "production_requirements": [
+      "评级大厅场景需要可复用的扫描环道具",
+      "观测能力特效：金色裂纹纹路、能量回路可视化",
+      "灰雾兽模型"
+    ]
+  },
+  "source_refs": [],
+  "open_questions": [],
+  "creator_status": "draft"
+}

@@ -1,7 +1,7 @@
 # EP001 · 资产图片提示词
 
 > 来源：`image-prompt-specs.jsonl` 候选快照
-> 范围：本文件仅提供提示词，不触发媒体服务；实际图片生产交 `$short-drama-produce`
+> 范围：本文件仅提供提示词，不触发媒体服务
 
 ## `IMG-EP001-CHAR-GUYUN-RATING` · `IMG-EP001-CHAR-GUYUN-RATING · character_sheet`
 

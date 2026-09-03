@@ -10,7 +10,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any, NamedTuple
 
-from project_tool import initialize_project, project_status, publish_candidate
+from project_tool import PROMPT_LANGUAGE, initialize_project, project_status, publish_candidate
 
 MINIMUM_PYTHON = (3, 10)
 if sys.version_info < MINIMUM_PYTHON:
@@ -217,15 +217,26 @@ def main() -> int:
     )
 
     with tempfile.TemporaryDirectory() as directory:
+        require(PROMPT_LANGUAGE == "zh-CN", "prompt language is fixed to zh-CN")
         root = Path(directory) / "project"
         created = initialize_project(
             root,
             title="Self-test",
             language="zh-CN",
-            prompt_language="en",
-            aspect_ratio="9:16",
         )
         require(created["project"]["title"] == "Self-test", "project title")
+        require(
+            created["project"]["format"]["aspect_ratio"] == "16:9",
+            "project aspect ratio is fixed to 16:9",
+        )
+        require(
+            created["project"]["creator_authority"]["delivery_surface"]["aspect"] == "16:9",
+            "delivery surface aspect is fixed to 16:9",
+        )
+        require(
+            created["project"]["format"]["prompt_language"] == "zh-CN",
+            "project prompt language stays zh-CN",
+        )
         require(
             project_status(root)["project_id"] == created["project"]["project_id"],
             "project discovery",

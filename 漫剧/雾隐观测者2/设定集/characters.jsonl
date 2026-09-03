@@ -1,0 +1,141 @@
+{
+  "record_type": "sources",
+  "schema_version": "1.0.0",
+  "sources": {
+    "screenplay-index": {
+      "owner": "short-drama-write",
+      "artifact": "剧集/EP001/screenplay-index.jsonl",
+      "hash": "cd4c097b8cdd72e4964156b92627efe56329694a327efda58c590ae3c1ed4ccc"
+    },
+    "decisions": {
+      "owner": "short-drama-assets",
+      "artifact": "剧集/EP001/assets/decisions.jsonl",
+      "hash": "pending"
+    }
+  }
+}
+
+{
+  "record_type": "character",
+  "destination": "设定集/characters.jsonl",
+  "schema_version": "1.0.0-draft",
+  "character_id": "CHAR-GUYUN",
+  "display_name": "顾昀",
+  "aliases": [],
+  "identity_anchors": [
+    "观测系异能者，能看到别人看不见的结构弱点、能量回路、愈合速度和生物动向",
+    "无直接战斗输出能力，面容清瘦、目光沉静",
+    "刚觉醒的新人，身形偏瘦但不羸弱",
+    "观察时眼神专注，有穿透力"
+  ],
+  "not_identity": [
+    "本集新人制服",
+    "被羞辱时的表情",
+    "分派单"
+  ],
+  "source_refs": [
+    {
+      "src": "screenplay-index",
+      "record_id": "BLK-EP001-SC001-A03"
+    }
+  ],
+  "creator_acceptance": {
+    "status": "proposed",
+    "decision_ref": {
+      "src": "decisions",
+      "record_id": "DEC-EP001-001"
+    }
+  }
+}
+
+{
+  "record_type": "character",
+  "destination": "设定集/characters.jsonl",
+  "schema_version": "1.0.0-draft",
+  "character_id": "CHAR-SHENSHUYUE",
+  "display_name": "沈疏樾",
+  "aliases": [],
+  "identity_anchors": [
+    "评级官，制服笔挺，气质冷峻",
+    "公事公办，话语简洁，不带有个人情绪",
+    "严格执行评级体系规则"
+  ],
+  "not_identity": [
+    "本集制服",
+    "手持花名册",
+    "坐姿"
+  ],
+  "source_refs": [
+    {
+      "src": "screenplay-index",
+      "record_id": "BLK-EP001-SC001-A02"
+    }
+  ],
+  "creator_acceptance": {
+    "status": "proposed",
+    "decision_ref": {
+      "src": "decisions",
+      "record_id": "DEC-EP001-002"
+    }
+  }
+}
+
+{
+  "record_type": "character",
+  "destination": "设定集/characters.jsonl",
+  "schema_version": "1.0.0-draft",
+  "character_id": "CHAR-LUZHENG",
+  "display_name": "陆铮",
+  "aliases": [],
+  "identity_anchors": [
+    "觉醒者世家出身，武斗系A+级",
+    "体格强壮，动作张扬，姿态傲慢",
+    "肩胛骨下方有反复拉伤又强行愈合的筋膜旧伤"
+  ],
+  "not_identity": [
+    "本集战术装束",
+    "战斗时的动作姿态"
+  ],
+  "source_refs": [
+    {
+      "src": "screenplay-index",
+      "record_id": "BLK-EP001-SC002-A04"
+    }
+  ],
+  "creator_acceptance": {
+    "status": "proposed",
+    "decision_ref": {
+      "src": "decisions",
+      "record_id": "DEC-EP001-003"
+    }
+  }
+}
+
+{
+  "record_type": "character",
+  "destination": "设定集/characters.jsonl",
+  "schema_version": "1.0.0-draft",
+  "character_id": "CHAR-SUWANQING",
+  "display_name": "苏晚晴",
+  "aliases": [],
+  "identity_anchors": [
+    "身量单薄，元素系B级女新人",
+    "愈合加速体质——腰侧三天前旧伤愈合比常人快"
+  ],
+  "not_identity": [
+    "本集新人制服"
+  ],
+  "source_refs": [
+    {
+      "src": "screenplay-index",
+      "record_id": "BLK-EP001-SC002-A01"
+    }
+  ],
+  "creator_acceptance": {
+    "status": "proposed",
+    "decision_ref": {
+      "src": "decisions",
+      "record_id": "DEC-EP001-004"
+    }
+  }
+}

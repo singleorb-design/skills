@@ -33,11 +33,12 @@ facts but may not silently redefine them. A reviewer requests changes; the respo
 
 | Field | Governs | Default |
 |---|---|---|
-| `short-drama.json#/language` | creator-facing artifacts, findings, status and Dashboard | `zh-CN` |
-| `short-drama.json#/format/prompt_language` | copyable image/video prompt bodies | `en` |
+| `short-drama.json#/language` | creator-facing artifacts, findings and status | `zh-CN` |
+| `short-drama.json#/format/prompt_language` | copyable image/video prompt bodies | `zh-CN` |
 
-Creator-facing prose follows `language`. Prompt bodies follow `prompt_language`. Depicted speech and on-screen text
-come from accepted story/asset facts, not from either description-language setting.
+Creator-facing prose follows `language`. Copyable image/video prompt bodies are always written in Chinese;
+`prompt_language` is retained only as a fixed compatibility field with the value `zh-CN`. Depicted speech and
+on-screen text come from accepted story/asset facts, not from either description-language setting.
 
 ## Stable identities and references
 
